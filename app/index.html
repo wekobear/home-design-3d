@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%231B2338'/%3E%3Cpath d='M18 34 32 20l14 14' fill='none' stroke='%23E9EDF7' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M23 33v13h18V33' fill='none' stroke='%23E8B36A' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <title>我的 3D 家居 · 户型软装预览</title>
+    <link rel="stylesheet" href="/src/styles/panels.css" />
+    <link rel="stylesheet" href="/src/styles/shared.css" />
+  </head>
+  <body>
+    <div id="canvas-container">
+      <canvas aria-label="交互户型，点房间放大，拖动调整视角"></canvas>
+    </div>
+    <script>
+      // Start GPU setup while the viewer code and models are still arriving.
+      document.querySelector('#canvas-container canvas').getContext('webgl2', { alpha: true, antialias: true });
+    </script>
+
+    <div id="loading">
+      <div class="loading-title">我的 3D 家居</div>
+      <div class="loading-bar"></div>
+      <div class="loading-sub">正在准备你的新家…</div>
+    </div>
+
+    <header class="hud">
+      <div class="identity">
+        <span class="mark" aria-hidden="true"><i></i></span>
+        <div>
+          <h1 class="hud-title">我的 3D 家居<span class="ver-badge">v%VITE_APP_VERSION%</span></h1>
+          <span id="current-mode" aria-live="polite">全屋总览</span>
+        </div>
+      </div>
+      <div class="hud-controls" role="group" aria-label="视图">
+        <button id="btn-iso" data-mode="iso" data-icon="cube" aria-pressed="true">3D 视图</button>
+        <button id="btn-toggle-view" data-mode="top" data-icon="plan" aria-pressed="false">平面图</button>
+      </div>
+    </header>
+
+    <div class="tools" role="group" aria-label="视图工具">
+      <button id="btn-toggle-walls" data-icon="wall" aria-pressed="false" aria-label="显示完整墙体"></button>
+      <button id="btn-fittings" data-icon="cabinet" aria-pressed="true" aria-label="隐藏柜体和厨卫示意"></button>
+      <button id="btn-toggle-labels" data-icon="tag" aria-pressed="false">显示标签</button>
+      <button id="btn-fit" data-icon="fit" aria-label="复位视角"></button>
+      <button id="btn-zoom-in" data-icon="plus" aria-label="放大"></button>
+      <button id="btn-zoom-out" data-icon="minus" aria-label="缩小"></button>
+      <button id="btn-focus" data-icon="focus" aria-label="净览模式" aria-pressed="false"></button>
+    </div>
+
+    <div id="panel-entries">
+      <button data-tab="edit" class="primary" data-icon="edit">软装编辑</button>
+      <button data-tab="plans" data-icon="layers">软装方案</button>
+    </div>
+
+    <aside id="side-drawer" aria-hidden="true" inert></aside>
+
+    <div id="share-banner">
+      <div class="share-summary"><span class="share-caption">分享预览 · 只读</span><span id="share-banner-text"></span></div>
+      <button id="share-banner-save" class="banner-btn" aria-label="另存为我的方案">另存</button>
+      <button id="share-banner-close" class="banner-close" aria-label="退出分享，回到本地方案">退出</button>
+    </div>
+
+    <nav id="room-nav" aria-label="选择房间"></nav>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

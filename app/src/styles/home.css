@@ -1,0 +1,33 @@
+/* The public 3D overview inherits control placement and hit areas from shared.css. */
+body.home-overview {
+  background: linear-gradient(180deg, #020306 0%, #141825 29%, #2c344f 65%, #424e77 100%);
+  --surface: #a7bbff13;
+  --line: 1px solid #dae1ff12;
+}
+
+.home-overview .hud-title { color: white; }
+.home-overview #current-mode { color: #b8bdce; }
+
+.home-overview :is(.hud-controls, .tools, #room-nav, #panel-entries button) { box-shadow: none; }
+.home-overview .hud-controls, .home-overview .tools { border-radius: 24px; }
+.home-overview .hud-controls button, .home-overview .tools button { border-radius: 21px; }
+.home-overview .tools { background: #afbfff0f; }
+.home-overview #room-nav { background: transparent; border-color: transparent; }
+
+.home-overview .hud-controls button[aria-pressed=true], .home-overview .tools button[aria-pressed=true] {
+  color: white; background: #d9e2ff24; box-shadow: none;
+}
+
+.home-overview #panel-entries button.primary { background: white; color: #171921; }
+
+.home-overview #room-nav .nav-chip { border-radius: 18px; color: #e3e8fb; }
+.home-overview #room-nav .nav-chip.active { background: #f7f8ff; color: #1a1e2d; }
+.home-overview #room-nav.more-left .nav-chip:first-child { box-shadow: -12px 0 0 0 #3b466b; }
+
+.home-overview .room-label { background: #171e36d9; }
+
+.home-overview canvas { filter: drop-shadow(0 13px 13px #02041470); }
+
+@media (min-width:701px) and (pointer:fine) {
+  .home-overview #panel-entries button { border-radius: 17px; }
+}

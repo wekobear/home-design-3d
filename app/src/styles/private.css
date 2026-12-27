@@ -1,0 +1,69 @@
+/* 家庭档案面板样式（仅私有本地版加载）。配色与 panels.css 一致：近黑蓝卡片 + 冰蓝选中态。 */
+.status-card {
+  padding: 14px 16px; border-radius: 16px;
+  background: linear-gradient(135deg, rgba(143, 176, 255, 0.13), rgba(232, 179, 106, 0.08));
+  border: 1px solid rgba(156, 196, 255, 0.3);
+}
+.status-label { font-size: 15px; font-weight: 700; margin-bottom: 5px; line-height: 1.55; overflow-wrap: anywhere; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 12px; }
+.chip {
+  min-height: 36px; padding: 6px 14px; font-family: inherit; font-size: 12px; font-weight: 500;
+  color: var(--text-2, #aeb8d6); background: var(--glass-soft, rgba(255, 255, 255, 0.055));
+  border: 1px solid var(--stroke, rgba(255, 255, 255, 0.1)); border-radius: 999px;
+  cursor: pointer; transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.chip:hover { color: var(--text-1, #f4f6fb); border-color: rgba(255, 255, 255, 0.2); }
+.chip.active {
+  background: rgba(156, 196, 255, 0.15); color: #d9e7ff; font-weight: 600;
+  border-color: rgba(156, 196, 255, 0.4); box-shadow: inset 0 0 0 1px rgba(156, 196, 255, 0.22);
+}
+.record-list, .utility-form { display: flex; flex-direction: column; gap: 8px; }
+.record-card {
+  padding: 12px 14px; border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.09);
+  transition: border-color 0.18s ease;
+}
+.record-card:hover { border-color: rgba(255, 255, 255, 0.18); }
+.record-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.record-badge { font-size: 11px; font-weight: 700; border-radius: 999px; padding: 2px 9px; flex-shrink: 0; }
+.badge-drawing { background: rgba(143, 176, 255, 0.18); color: #a9c0ff; }
+.badge-reference { background: rgba(139, 196, 148, 0.16); color: #9fd0a9; }
+.badge-utility { background: rgba(232, 179, 106, 0.16); color: #ecc492; }
+.record-title { font-size: 13px; font-weight: 600; flex: 1; min-width: 0; line-height: 1.55; overflow-wrap: anywhere; }
+.record-head .btn-ghost { flex-shrink: 0; min-height: 32px; padding: 4px 12px; font-size: 12px; }
+.record-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 11px; color: var(--text-3, #7e8aab); margin-top: 6px; }
+.record-meta a { color: var(--accent-cool, #8fb0ff); word-break: break-all; }
+.record-note { font-size: 12px; color: var(--text-2, #aeb8d6); line-height: 1.65; margin-top: 7px; overflow-wrap: anywhere; }
+.record-thumb {
+  margin-top: 9px; width: 100%; height: 124px; border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 12px; overflow: hidden; cursor: zoom-in; padding: 0;
+  background: rgba(255, 255, 255, 0.05);
+}
+.record-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.utility-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0; }
+.utility-grid > :first-child, .utility-grid input[type='url'] { grid-column: 1 / -1; }
+.utility-form {
+  margin-top: 12px; padding: 14px; border-radius: 16px;
+  background: rgba(255, 255, 255, 0.035); border: 1px dashed rgba(255, 255, 255, 0.18);
+}
+.utility-form textarea { margin-bottom: 10px; }
+
+/* 窄屏（320px 级）：表单降为单列，卡片内边距收紧 */
+@media (max-width: 360px) {
+  .utility-grid { grid-template-columns: 1fr; }
+  .utility-grid > :first-child, .utility-grid input[type='url'] { grid-column: auto; }
+  .record-card { padding: 10px 12px; }
+  .status-card { padding: 12px 13px; }
+}
+/* 触摸设备：命中区加大 */
+@media (pointer: coarse) {
+  .chip { min-height: 40px; }
+  .record-head .btn-ghost { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chip, .record-card { transition: none; }
+}
+/* The private viewer has a third entry in the top bar. */
+@media (min-width: 701px) and (max-width: 1199px) and (pointer: fine) {
+  body:not(.drawer-open) .hud { padding-right: 90px; }
+}

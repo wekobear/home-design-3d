@@ -1,0 +1,28 @@
+{
+  "name": "home-design-3d",
+  "private": true,
+  "version": "0.7.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:private": "vite --config vite.private.config.ts",
+    "build": "tsc && vite build && node scripts/check-public.mjs",
+    "build:private": "tsc && vite build --config vite.private.config.ts",
+    "preview": "vite preview",
+    "preview:private": "vite preview --config vite.private.config.ts --port 4175 --strictPort",
+    "test": "npm run test:unit && npm run test:e2e",
+    "test:unit": "node --import tsx --test tests/unit/*.test.ts",
+    "test:e2e": "npm run build && npm run build:private && node --import tsx tests/e2e/run.ts"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.174.0",
+    "fast-check": "^4.11.0",
+    "playwright": "1.65.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}

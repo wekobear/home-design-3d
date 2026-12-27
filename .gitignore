@@ -1,0 +1,24 @@
+# Only project sources and documented examples belong in this repository.
+/*
+!/.gitignore
+!/.node-version
+!/README.md
+!/netlify.toml
+!/app/
+!/docs/
+!/scripts/
+!/orca.yaml
+
+# Keep local records, photos, credentials and generated outputs out of Git.
+/app/private/
+.env
+.env.*
+*.pem
+*.key
+node_modules/
+dist/
+dist-private/
+.netlify/
+.playwright-cli/
+.DS_Store
+*.log

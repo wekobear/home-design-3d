@@ -1,0 +1,40 @@
+{
+  "notice": "户型参考走线示例，未按现场验收记录测绘",
+  "_fields": {
+    "units": "与 house.json 同坐标系，单位米。每个坐标依次为 [X 向东, Y 距完成地面高度, Z 向南]，负高度表示埋在地面下。",
+    "layers": "id 是稳定的图层键，name 是面板标签，colors 按管种定义色值。新增管种时先在所属图层添加颜色。",
+    "records": "id 全局唯一，layer 对应图层 id，line 对应 colors 中的键，roomId 引用 house.json 房间。name 是标注标题，spec 为规格，note 写走向或接线说明。",
+    "path": "按走向依序填入坐标。单点代表设备或接口，多个点代表连续管段。距地高度取自坐标，管径只按 spec 标注，画面为方便辨认做了加粗。",
+    "photo": "null 表示待补验收照片。公开版本只放示例，真实记录和照片请在私有环境维护。"
+  },
+  "layers": [
+    { "id": "power", "name": "强电", "colors": { "power": "#ef632b" } },
+    { "id": "network", "name": "弱电 / 网线", "colors": { "data": "#009aaf" } },
+    { "id": "supply", "name": "冷 / 热水", "colors": { "cold": "#2c62d4", "hot": "#d73c51" } },
+    { "id": "drain", "name": "排水", "colors": { "drain": "#69768a" } },
+    { "id": "climate", "name": "空调 / 地暖", "colors": { "copper": "#9154c8", "heat": "#da9512" } }
+  ],
+  "records": [
+    { "id": "p01", "layer": "power", "line": "power", "roomId": "living", "name": "客厅插座回路", "spec": "PVC 20 · 3 × 2.5 mm²", "note": "由玄关配电箱下引，沿客厅东侧折向电视墙。", "path": [[1.36,1.5,0.96],[1.36,-0.06,0.96],[1.36,-0.06,-1.04],[4.86,-0.06,-1.04],[4.86,-0.06,-3.79],[3.13,-0.06,-3.79],[3.13,-0.06,-4.43],[3.13,0.3,-4.43]], "photo": null },
+    { "id": "p02", "layer": "power", "line": "power", "roomId": "kitchen", "name": "厨房台面回路", "spec": "PVC 25 · 3 × 4 mm²", "note": "玄关经餐区向西走地，在厨房台面上方出线。", "path": [[1.36,1.5,0.96],[1.36,-0.06,0.96],[1.36,-0.06,-0.41],[-3.83,-0.06,-0.41],[-3.83,-0.06,0.89],[-3.83,1.1,0.89]], "photo": null },
+    { "id": "p03", "layer": "power", "line": "power", "roomId": "bedroom_b", "name": "次卧照明回路", "spec": "PVC 16 · 3 × 1.5 mm²", "note": "由玄关沿顶面经走廊至次卧门侧，下引至开关。", "path": [[1.36,1.5,0.96],[1.36,2.56,0.96],[1.36,2.56,-3.61],[-3.19,2.56,-3.61],[-3.19,2.56,-4.47],[-3.19,1.25,-4.47]], "photo": null },
+    { "id": "p04", "layer": "power", "line": "power", "roomId": "entry", "name": "强电配电箱", "spec": "24 位 · 嵌墙", "note": "入户右侧，分至照明、客厅和厨房回路。", "path": [[1.36,1.5,0.96]], "photo": null },
+    { "id": "p05", "layer": "power", "line": "power", "roomId": "living", "name": "电视墙插座", "spec": "五孔 · 10 A", "note": "客厅北侧，电视柜背后预留。", "path": [[3.13,0.3,-4.43]], "photo": null },
+    { "id": "p06", "layer": "power", "line": "power", "roomId": "bedroom_b", "name": "次卧开关", "spec": "86 型 · 双开", "note": "门内东墙，接顶面照明回路。", "path": [[-3.19,1.25,-4.47]], "photo": null },
+    { "id": "p07", "layer": "power", "line": "power", "roomId": "kitchen", "name": "台面插座", "spec": "五孔 · 16 A", "note": "厨房南墙，台面上方。", "path": [[-3.83,1.1,0.89]], "photo": null },
+    { "id": "n01", "layer": "network", "line": "data", "roomId": "study", "name": "书房有线网络", "spec": "CAT 6A · PVC 20", "note": "从弱电箱沿书房南墙走地至双人书桌下。", "path": [[0.21,0.45,0.96],[0.21,-0.04,0.96],[0.21,-0.04,0.21],[2.46,-0.04,0.21],[2.46,-0.04,1.73],[5.02,-0.04,1.73],[5.02,0.35,1.73]], "photo": null },
+    { "id": "n02", "layer": "network", "line": "data", "roomId": "master_bedroom", "name": "主卧网络支路", "spec": "CAT 6 · PVC 20", "note": "由弱电箱沿走廊北上，转向主卧床头。", "path": [[0.21,0.45,0.96],[0.21,-0.04,0.96],[0.21,-0.04,-5.7],[1.32,-0.04,-5.7],[1.32,-0.04,-7.88],[1.32,0.4,-7.88]], "photo": null },
+    { "id": "n03", "layer": "network", "line": "data", "roomId": "entry", "name": "弱电配电箱", "spec": "光纤入户 · 8 口模块", "note": "玄关柜内，网线分至主卧和书房。", "path": [[0.21,0.45,0.96]], "photo": null },
+    { "id": "n04", "layer": "network", "line": "data", "roomId": "study", "name": "书桌网络面板", "spec": "RJ45 · 双口", "note": "书桌东墙，回接玄关弱电箱。", "path": [[5.02,0.35,1.73]], "photo": null },
+    { "id": "w01", "layer": "supply", "line": "cold", "roomId": "bath_main", "name": "主卫冷水管", "spec": "PPR · De 25", "note": "厨房水槽经生活阳台转向主卫台盆。", "path": [[-5.32,0.5,0.07],[-5.32,-0.09,0.07],[-5.32,-0.09,-2.13],[-2.36,-0.09,-2.13],[-2.36,-0.09,-7.36],[-0.77,-0.09,-7.36],[-0.77,0.5,-7.36]], "photo": null },
+    { "id": "w02", "layer": "supply", "line": "hot", "roomId": "bath_main", "name": "主卫热水管", "spec": "PPR · De 20", "note": "阳台热源侧引出，沿冷水管西侧并行至主卫。", "path": [[-5.86,1.2,-2.4],[-5.86,-0.09,-2.4],[-2.63,-0.09,-2.4],[-2.63,-0.09,-7.62],[-1.03,-0.09,-7.62],[-1.03,0.5,-7.62]], "photo": null },
+    { "id": "w03", "layer": "supply", "line": "hot", "roomId": "balcony_living", "name": "热水出口", "spec": "PPR · De 20", "note": "生活阳台北侧，接热水支路。", "path": [[-5.86,1.2,-2.4]], "photo": null },
+    { "id": "w04", "layer": "supply", "line": "cold", "roomId": "bath_second_dry", "name": "次卫台盆冷水", "spec": "PPR · De 20", "note": "主卫冷水干管向东分至次卫干区。", "path": [[-2.36,-0.09,-4.98],[-1.68,-0.09,-4.98],[-1.68,0.5,-4.98]], "photo": null },
+    { "id": "d01", "layer": "drain", "line": "drain", "roomId": "bath_second_wet", "name": "淋浴地漏排水", "spec": "PVC-U · DN 50", "note": "从淋浴区地漏向北接入排水立管。", "path": [[-1.67,0,-5.81],[-1.67,-0.12,-5.81],[-1.67,-0.17,-7.89]], "photo": null },
+    { "id": "d02", "layer": "drain", "line": "drain", "roomId": "bath_second_wet", "name": "淋浴地漏", "spec": "防臭芯 · DN 50", "note": "次卫湿区东侧，向北排水。", "path": [[-1.67,0,-5.81]], "photo": null },
+    { "id": "d03", "layer": "drain", "line": "drain", "roomId": "balcony_living", "name": "洗衣机排水", "spec": "PVC-U · DN 50", "note": "阳台地漏沿西墙坡向厨房立管。", "path": [[-6.16,0,-2.84],[-6.16,-0.12,-2.84],[-6.16,-0.15,-1.17],[-5.07,-0.17,-1.17],[-5.07,-0.2,0.72]], "photo": null },
+    { "id": "a01", "layer": "climate", "line": "copper", "roomId": "master_bedroom", "name": "主卧空调铜管", "spec": "铜管 · Φ6.35 / 9.52 mm", "note": "由东侧室外机位沿主卧顶角折向北墙。", "path": [[4.86,2.25,-4.83],[3.96,2.25,-4.83],[3.96,2.25,-7.66],[2.58,2.25,-7.66]], "photo": null },
+    { "id": "a02", "layer": "climate", "line": "copper", "roomId": "master_bedroom", "name": "空调内机接口", "spec": "双管 · 保温套", "note": "主卧北墙上方，管路向东引出。", "path": [[2.58,2.25,-7.66]], "photo": null },
+    { "id": "a03", "layer": "climate", "line": "heat", "roomId": "bedroom_b", "name": "次卧地暖盘管", "spec": "PE-RT · De 16", "note": "由门侧进入，在床区下方往返铺设后回到门侧。", "path": [[-3.14,-0.05,-3.83],[-6.05,-0.05,-3.83],[-6.05,-0.05,-6.21],[-5.52,-0.05,-6.21],[-5.52,-0.05,-4.33],[-4.99,-0.05,-4.33],[-4.99,-0.05,-6.21],[-4.46,-0.05,-6.21],[-4.46,-0.05,-4.33],[-3.93,-0.05,-4.33],[-3.93,-0.05,-6.21],[-3.48,-0.05,-6.21],[-3.48,-0.05,-4.08],[-3.14,-0.05,-4.08]], "photo": null }
+  ]
+}

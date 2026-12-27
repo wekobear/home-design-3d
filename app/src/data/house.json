@@ -1,0 +1,1193 @@
+{
+  "meta": {
+    "version": 1,
+    "units": "meters",
+    "origin": "legacy_world_reference",
+    "north": "-Z",
+    "bounds": {
+      "width": 11.96,
+      "depth": 10.67
+    }
+  },
+  "walls": [
+    {
+      "id": "w_north_main",
+      "points": [
+        [
+          -2.946,
+          -8.075
+        ],
+        [
+          4.467,
+          -8.075
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_north_second_bed",
+      "points": [
+        [
+          -6.522,
+          -6.662
+        ],
+        [
+          -1.14,
+          -6.662
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_north_step",
+      "points": [
+        [
+          -2.946,
+          -8.075
+        ],
+        [
+          -2.946,
+          -6.662
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_west_second_bed",
+      "points": [
+        [
+          -6.522,
+          -6.662
+        ],
+        [
+          -6.522,
+          -3.339
+        ]
+      ],
+      "thickness": 0.2,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_west_balcony",
+      "points": [
+        [
+          -6.5223,
+          -3.3393
+        ],
+        [
+          -6.5223,
+          -0.6812
+        ]
+      ],
+      "thickness": 0.15,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_south_kitchen",
+      "points": [
+        [
+          -5.704,
+          1.016
+        ],
+        [
+          -1.691,
+          1.016
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_entrance_south",
+      "points": [
+        [
+          -1.691,
+          0.7194
+        ],
+        [
+          -0.119,
+          0.7194
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_south_living",
+      "points": [
+        [
+          -0.119,
+          1.108
+        ],
+        [
+          2.273,
+          1.108
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_south_study",
+      "points": [
+        [
+          2.273,
+          2.355
+        ],
+        [
+          5.166,
+          2.355
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_living",
+      "points": [
+        [
+          5.166,
+          -3.99
+        ],
+        [
+          5.166,
+          -0.639
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_study",
+      "points": [
+        [
+          5.166,
+          -0.639
+        ],
+        [
+          5.166,
+          2.355
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_ac_gap",
+      "points": [
+        [
+          4.4674,
+          -5.3223
+        ],
+        [
+          5.286,
+          -5.3223
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 0.3,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_ac_east",
+      "points": [
+        [
+          5.226,
+          -5.2623
+        ],
+        [
+          5.226,
+          -4.1104
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 0.3,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_ac_south",
+      "points": [
+        [
+          4.4674,
+          -4.0504
+        ],
+        [
+          5.286,
+          -4.0504
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_east_master",
+      "points": [
+        [
+          4.348,
+          -7.955
+        ],
+        [
+          4.348,
+          -4.6808
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_master_south",
+      "points": [
+        [
+          1.8553,
+          -4.5615
+        ],
+        [
+          3.5753,
+          -4.5615
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_sec_bed_east",
+      "points": [
+        [
+          -3.127,
+          -6.541
+        ],
+        [
+          -3.127,
+          -3.339
+        ]
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_sec_bath_south",
+      "points": [
+        [
+          -3.055,
+          -5.47
+        ],
+        [
+          -1.409,
+          -5.47
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_sec_bath_east",
+      "points": [
+        [
+          -1.394,
+          -6.541
+        ],
+        [
+          -1.394,
+          -5.47
+        ]
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_bath_main_west",
+      "points": [
+        [
+          -1.26,
+          -6.541
+        ],
+        [
+          -1.26,
+          -4.442
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_bath_wing_east",
+      "points": [
+        [
+          -1.14,
+          -6.8123
+        ],
+        [
+          -1.14,
+          -4.4417
+        ]
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_dry_south",
+      "points": [
+        [
+          -3.038,
+          -4.501
+        ],
+        [
+          -1.14,
+          -4.501
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_bath_main_south",
+      "points": [
+        [
+          -1.14,
+          -4.501
+        ],
+        [
+          1.8553,
+          -4.501
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_bath_main_east",
+      "points": [
+        [
+          0.7136,
+          -7.9555
+        ],
+        [
+          0.7136,
+          -6.0739
+        ]
+      ],
+      "thickness": 0.12,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_study_north",
+      "points": [
+        [
+          0.9207,
+          -0.771
+        ],
+        [
+          5.166,
+          -0.771
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_study_west_s",
+      "points": [
+        [
+          2.153,
+          1.108
+        ],
+        [
+          2.153,
+          2.355
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_balcony_south",
+      "points": [
+        [
+          -4.874,
+          -0.7367
+        ],
+        [
+          -4.0387,
+          -0.7367
+        ]
+      ],
+      "thickness": 0.22,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_balcony_west_corner",
+      "points": [
+        [
+          -6.5973,
+          -0.737
+        ],
+        [
+          -6.3182,
+          -0.737
+        ]
+      ],
+      "thickness": 0.2252,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_balcony_south_thin",
+      "points": [
+        [
+          -6.3182,
+          -0.6807
+        ],
+        [
+          -4.874,
+          -0.6807
+        ]
+      ],
+      "thickness": 0.113,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_balcony_south_leg",
+      "points": [
+        [
+          -4.7539,
+          -0.6344
+        ],
+        [
+          -4.7539,
+          -0.417
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_entry_jamb",
+      "points": [
+        [
+          -1.8,
+          0.082
+        ],
+        [
+          -1.8,
+          0.8967
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_sec_bed_south",
+      "points": [
+        [
+          -6.522,
+          -3.3393
+        ],
+        [
+          -3.0378,
+          -3.3393
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_master_south_return",
+      "points": [
+        [
+          3.4555,
+          -4.4418
+        ],
+        [
+          3.4555,
+          -3.9899
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_master_tv_thin",
+      "points": [
+        [
+          3.5753,
+          -4.5519
+        ],
+        [
+          4.1412,
+          -4.5519
+        ]
+      ],
+      "thickness": 0.2578,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_feeder_east_jamb",
+      "points": [
+        [
+          4.3043,
+          -4.6808
+        ],
+        [
+          4.3043,
+          -3.9904
+        ]
+      ],
+      "thickness": 0.3262,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_kitchen_west",
+      "points": [
+        [
+          -5.6139,
+          -0.6807
+        ],
+        [
+          -5.6139,
+          1.1362
+        ]
+      ],
+      "thickness": 0.18,
+      "height": 2.8,
+      "kind": "exterior"
+    },
+    {
+      "id": "w_kitchen_sw_return",
+      "points": [
+        [
+          -4.7541,
+          0.4818
+        ],
+        [
+          -4.7541,
+          0.8967
+        ]
+      ],
+      "thickness": 0.24,
+      "height": 2.8,
+      "kind": "interior"
+    },
+    {
+      "id": "w_shower_screen",
+      "points": [
+        [
+          -1.1399,
+          -6.0739
+        ],
+        [
+          -0.1934,
+          -6.0739
+        ]
+      ],
+      "thickness": 0.1,
+      "height": 2.8,
+      "kind": "interior"
+    }
+  ],
+  "openings": [
+    {
+      "id": "d_entrance",
+      "wall": "w_entrance_south",
+      "type": "door",
+      "center": [
+        -0.8104,
+        0.7194
+      ],
+      "width": 1.15,
+      "sill": 0.0,
+      "top": 2.1
+    },
+    {
+      "id": "d_second_bed",
+      "wall": "w_sec_bed_east",
+      "type": "door",
+      "center": [
+        -3.1268,
+        -3.901
+      ],
+      "width": 0.85,
+      "sill": 0.0,
+      "top": 2.1
+    },
+    {
+      "id": "d_sec_bath_glass",
+      "wall": "w_sec_bath_south",
+      "type": "door",
+      "center": [
+        -2.705,
+        -5.47
+      ],
+      "width": 0.7,
+      "sill": 0.0,
+      "top": 2.1
+    },
+    {
+      "id": "d_master_entry",
+      "wall": "w_bath_main_south",
+      "type": "door",
+      "center": [
+        -0.3145,
+        -4.501
+      ],
+      "width": 0.8511,
+      "sill": 0.0,
+      "top": 2.1
+    },
+    {
+      "id": "win_second_bed_west",
+      "wall": "w_west_second_bed",
+      "type": "window",
+      "center": [
+        -6.522,
+        -4.995
+      ],
+      "width": 1.47,
+      "sill": 0.9,
+      "top": 2.3
+    },
+    {
+      "id": "win_balcony_west",
+      "wall": "w_west_balcony",
+      "type": "window",
+      "center": [
+        -6.522,
+        -2.016
+      ],
+      "width": 2.34,
+      "sill": 0.6,
+      "top": 2.5
+    },
+    {
+      "id": "win_living_east",
+      "wall": "w_east_living",
+      "type": "window",
+      "center": [
+        5.166,
+        -2.3726
+      ],
+      "width": 2.9394,
+      "sill": 0.1,
+      "top": 2.5
+    },
+    {
+      "id": "win_study_east",
+      "wall": "w_east_study",
+      "type": "window",
+      "center": [
+        5.166,
+        0.793
+      ],
+      "width": 1.49,
+      "sill": 0.9,
+      "top": 2.3
+    },
+    {
+      "id": "win_master_east",
+      "wall": "w_east_master",
+      "type": "window",
+      "center": [
+        4.348,
+        -6.428
+      ],
+      "width": 1.77,
+      "sill": 0.6,
+      "top": 2.3
+    },
+    {
+      "id": "win_kitchen_west",
+      "wall": "w_kitchen_west",
+      "type": "window",
+      "center": [
+        -5.6139,
+        0.0883
+      ],
+      "width": 0.7852,
+      "sill": 0.9,
+      "top": 2.3
+    }
+  ],
+  "rooms": [
+    {
+      "id": "living",
+      "name": "客厅及公区",
+      "boundary": [
+        [
+          -3.038,
+          -4.501
+        ],
+        [
+          1.8553,
+          -4.501
+        ],
+        [
+          1.8553,
+          -4.5615
+        ],
+        [
+          4.3043,
+          -4.5615
+        ],
+        [
+          4.3043,
+          -3.9904
+        ],
+        [
+          5.166,
+          -3.9904
+        ],
+        [
+          5.166,
+          -0.681
+        ],
+        [
+          -1.908,
+          -0.681
+        ],
+        [
+          -1.908,
+          -3.339
+        ],
+        [
+          -3.038,
+          -3.339
+        ]
+      ],
+      "floor": {
+        "material": "herringbone_wood"
+      },
+      "cameraIso": {
+        "pos": [
+          3.5,
+          6.0,
+          0.5
+        ],
+        "target": [
+          1.59,
+          0,
+          -2.66
+        ]
+      }
+    },
+    {
+      "id": "master_bedroom",
+      "name": "主卧",
+      "boundary": [
+        [
+          -1.1399,
+          -6.0616
+        ],
+        [
+          0.7136,
+          -6.0616
+        ],
+        [
+          0.7136,
+          -7.9555
+        ],
+        [
+          4.3476,
+          -7.9555
+        ],
+        [
+          4.3476,
+          -4.6808
+        ],
+        [
+          4.3043,
+          -4.6808
+        ],
+        [
+          4.3043,
+          -4.5615
+        ],
+        [
+          1.8553,
+          -4.5615
+        ],
+        [
+          1.8553,
+          -4.501
+        ],
+        [
+          -1.1399,
+          -4.501
+        ]
+      ],
+      "floor": {
+        "material": "herringbone_wood"
+      },
+      "cameraIso": {
+        "pos": [
+          4.8,
+          5.0,
+          -4.3
+        ],
+        "target": [
+          2.84,
+          0,
+          -6.32
+        ]
+      }
+    },
+    {
+      "id": "bedroom_b",
+      "name": "次卧",
+      "boundary": [
+        [
+          -6.522,
+          -6.662
+        ],
+        [
+          -3.127,
+          -6.662
+        ],
+        [
+          -3.127,
+          -3.339
+        ],
+        [
+          -6.522,
+          -3.339
+        ]
+      ],
+      "floor": {
+        "material": "herringbone_wood"
+      },
+      "cameraIso": {
+        "pos": [
+          -2.5,
+          5.0,
+          -3.0
+        ],
+        "target": [
+          -4.51,
+          0,
+          -5.0
+        ]
+      }
+    },
+    {
+      "id": "study",
+      "name": "书房",
+      "boundary": [
+        [
+          1.635,
+          -0.639
+        ],
+        [
+          5.166,
+          -0.639
+        ],
+        [
+          5.166,
+          2.355
+        ],
+        [
+          2.153,
+          2.355
+        ],
+        [
+          2.153,
+          1.108
+        ],
+        [
+          1.635,
+          1.108
+        ]
+      ],
+      "floor": {
+        "material": "herringbone_wood"
+      },
+      "cameraIso": {
+        "pos": [
+          5.6,
+          5.0,
+          2.8
+        ],
+        "target": [
+          3.67,
+          0,
+          0.8
+        ]
+      }
+    },
+    {
+      "id": "kitchen",
+      "name": "厨房",
+      "boundary": [
+        [
+          -5.6139,
+          -0.6812
+        ],
+        [
+          -1.9085,
+          -0.6812
+        ],
+        [
+          -1.9085,
+          1.0164
+        ],
+        [
+          -5.6139,
+          1.0164
+        ]
+      ],
+      "floor": {
+        "material": "tile_cream"
+      },
+      "cameraIso": {
+        "pos": [
+          -1.3,
+          4.5,
+          1.2
+        ],
+        "target": [
+          -3.27,
+          0,
+          -0.77
+        ]
+      }
+    },
+    {
+      "id": "balcony_living",
+      "name": "生活阳台",
+      "boundary": [
+        [
+          -6.522,
+          -3.339
+        ],
+        [
+          -1.908,
+          -3.339
+        ],
+        [
+          -1.908,
+          -0.681
+        ],
+        [
+          -6.522,
+          -0.681
+        ]
+      ],
+      "floor": {
+        "material": "tile_cream"
+      },
+      "cameraIso": {
+        "pos": [
+          -3.5,
+          4.5,
+          -0.3
+        ],
+        "target": [
+          -5.57,
+          0,
+          -2.31
+        ]
+      }
+    },
+    {
+      "id": "bath_main",
+      "name": "主卫",
+      "boundary": [
+        [
+          -2.9464,
+          -7.9555
+        ],
+        [
+          0.7136,
+          -7.9555
+        ],
+        [
+          0.7136,
+          -6.0616
+        ],
+        [
+          -1.1399,
+          -6.0616
+        ],
+        [
+          -1.1399,
+          -6.5406
+        ],
+        [
+          -2.9464,
+          -6.5406
+        ]
+      ],
+      "floor": {
+        "material": "tile_cream"
+      },
+      "cameraIso": {
+        "pos": [
+          2.1,
+          4.5,
+          -5.1
+        ],
+        "target": [
+          0.1,
+          0,
+          -7.13
+        ]
+      }
+    },
+    {
+      "id": "bath_second_wet",
+      "name": "次卫淋浴",
+      "boundary": [
+        [
+          -3.127,
+          -6.541
+        ],
+        [
+          -1.394,
+          -6.541
+        ],
+        [
+          -1.394,
+          -5.47
+        ],
+        [
+          -3.127,
+          -5.47
+        ]
+      ],
+      "floor": {
+        "material": "tile_cream"
+      },
+      "cameraIso": {
+        "pos": [
+          0.1,
+          4.5,
+          -4.0
+        ],
+        "target": [
+          -1.92,
+          0,
+          -6.05
+        ]
+      }
+    },
+    {
+      "id": "bath_second_dry",
+      "name": "次卫干区",
+      "boundary": [
+        [
+          -3.127,
+          -5.47
+        ],
+        [
+          -1.14,
+          -5.47
+        ],
+        [
+          -1.14,
+          -4.501
+        ],
+        [
+          -3.127,
+          -4.501
+        ]
+      ],
+      "floor": {
+        "material": "tile_cream"
+      },
+      "cameraIso": {
+        "pos": [
+          0.1,
+          4.5,
+          -2.7
+        ],
+        "target": [
+          -1.92,
+          0,
+          -4.7
+        ]
+      }
+    },
+    {
+      "id": "entry",
+      "name": "玄关鞋柜区",
+      "boundary": [
+        [
+          -1.908,
+          -0.681
+        ],
+        [
+          1.635,
+          -0.681
+        ],
+        [
+          1.635,
+          0.987
+        ],
+        [
+          -0.119,
+          0.987
+        ],
+        [
+          -0.119,
+          0.84
+        ],
+        [
+          -1.691,
+          0.84
+        ],
+        [
+          -1.908,
+          0.8967
+        ]
+      ],
+      "floor": {
+        "material": "herringbone_wood"
+      },
+      "cameraIso": {
+        "pos": [
+          2.9,
+          4.0,
+          1.7
+        ],
+        "target": [
+          0.95,
+          0,
+          -0.28
+        ]
+      }
+    }
+  ],
+  "items": []
+}

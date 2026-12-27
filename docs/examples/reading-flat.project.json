@@ -1,0 +1,43 @@
+{
+  "schema":"home.project/1",
+  "name":"栖岸 · 一居与阅读角",
+  "house":{
+    "meta":{"units":"meters"},
+    "rooms":[
+      {"id":"lounge","name":"起居厅","boundary":[[10,11],[15,11],[15,15],[12.8,15],[12.8,17],[10,17]]},
+      {"id":"studio","name":"阅读角","boundary":[[12.92,15.12],[15,15.12],[15,17],[12.92,17]],"floor":{"material":"tile_cream"}},
+      {"id":"suite","name":"卧室","boundary":[[15.12,11],[18.72,11],[18.72,17],[15.12,17]]}
+    ],
+    "walls":[
+      {"id":"north","points":[[9.8,10.9],[18.92,10.9]],"kind":"exterior","thickness":0.2,"height":3.1},
+      {"id":"east","points":[[18.82,11],[18.82,17]],"kind":"exterior","thickness":0.2,"height":3.1},
+      {"id":"south","points":[[9.8,17.1],[18.92,17.1]],"kind":"exterior","thickness":0.2,"height":3.1},
+      {"id":"west","points":[[9.9,11],[9.9,17]],"kind":"exterior","thickness":0.2,"height":3.1},
+      {"id":"divide","points":[[15.06,11],[15.06,17]],"kind":"interior","thickness":0.12,"height":3.1},
+      {"id":"short","points":[[12.86,15.06],[15,15.06]],"kind":"interior","thickness":0.12,"height":3.1},
+      {"id":"return","points":[[12.86,15.06],[12.86,17]],"kind":"interior","thickness":0.12,"height":3.1}
+    ],
+    "openings":[
+      {"id":"entry","wall":"south","type":"door","center":[11,17.1],"width":0.96,"sill":0,"top":2.25},
+      {"id":"bay","wall":"north","type":"window","center":[12,10.9],"width":2.6,"sill":0.82,"top":2.25},
+      {"id":"sun","wall":"north","type":"window","center":[16.92,10.9],"width":1.9,"sill":0.82,"top":2.25},
+      {"id":"inside","wall":"divide","type":"opening","center":[15.06,14.1],"width":0.94,"sill":0,"top":2.25},
+      {"id":"study","wall":"short","type":"opening","center":[13.62,15.06],"width":1.1,"sill":0,"top":2.25}
+    ]
+  },
+  "plan":{
+    "schema":"home.layout/1",
+    "name":"原木方案",
+    "items":[
+      {"id":"m1","assetId":"sofa_long","roomId":"lounge","x":11,"z":13,"rotY":90,"w":2.2,"d":0.9,"h":0.85},
+      {"id":"m2","assetId":"rug_rect","roomId":"lounge","x":12.3,"z":13,"rotY":0,"w":1.5,"d":2.6,"h":0.01},
+      {"id":"m3","assetId":"coffee_table","roomId":"lounge","x":12.3,"z":13,"rotY":90,"w":1,"d":0.55,"h":0.41},
+      {"id":"m4","assetId":"plant","roomId":"lounge","x":10.55,"z":11.46,"rotY":0,"w":0.62,"d":0.62,"h":1.25},
+      {"id":"m5","assetId":"desk_set","roomId":"studio","x":14,"z":16.36,"rotY":0,"w":1.5,"d":1,"h":0.84},
+      {"id":"m6","assetId":"bed_double","roomId":"suite","x":16.92,"z":12.22,"rotY":0,"w":1.8,"d":2.1,"h":0.86},
+      {"id":"m7","assetId":"side_table","roomId":"suite","x":15.66,"z":11.45,"rotY":0,"w":0.5,"d":0.45,"h":0.48},
+      {"id":"m8","assetId":"side_table","roomId":"suite","x":18.18,"z":11.45,"rotY":0,"w":0.5,"d":0.45,"h":0.48},
+      {"id":"m9","assetId":"wardrobe","roomId":"suite","x":16.92,"z":16.6,"rotY":180,"w":2.6,"d":0.6,"h":2.4}
+    ]
+  }
+}

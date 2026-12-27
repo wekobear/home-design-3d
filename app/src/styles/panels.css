@@ -1,0 +1,210 @@
+/* ============================================================================
+   抽屉与面板样式（panels.css）：深午夜蓝主题的右侧抽屉 + 编辑/方案/档案面板内容。
+   约定：shared.css 保留移动端抽屉定位、#share-banner、公共按钮与 .input 基础样式；
+   本文件包含桌面抽屉外壳，加载顺序在 shared.css 之前。
+   ========================================================================== */
+
+:root {
+  --drawer-width: 376px;
+  --panel-bg: #0f1628;
+  --panel-card: rgba(255, 255, 255, 0.045);
+  --panel-card-hover: rgba(255, 255, 255, 0.085);
+  --panel-stroke: rgba(255, 255, 255, 0.09);
+  --panel-stroke-2: rgba(255, 255, 255, 0.17);
+  --panel-ice: #9cc4ff;
+  --panel-ice-soft: rgba(156, 196, 255, 0.15);
+  --panel-ice-line: rgba(156, 196, 255, 0.38);
+  --panel-radius: 16px;
+  --panel-radius-sm: 12px;
+}
+
+/* ---- 抽屉外壳（结构基础，几何尺寸按桌面/移动分别定义）---- */
+#side-drawer { position: fixed; z-index: 20; display: none; flex-direction: column; }
+#side-drawer.open { display: flex; }
+body.drawer-open #panel-entries { display: none; }
+
+.pane-locked { pointer-events: none; opacity: 0.45; }
+
+.drawer-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1px solid var(--panel-stroke); flex-shrink: 0; }
+.drawer-title { font-size: 16px; font-weight: 650; letter-spacing: 0.01em; }
+.drawer-tabs { display: flex; gap: 2px; padding: 3px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--panel-stroke); border-radius: 12px; min-width: 0; }
+.drawer-tab {
+  min-height: 32px; padding: 5px 12px; font-family: inherit; font-size: 12px; font-weight: 600;
+  color: var(--text-2, #aeb8d6); background: transparent; border: none; border-radius: 9px;
+  cursor: pointer; white-space: nowrap; transition: color 0.15s ease, background 0.15s ease;
+}
+.drawer-tab:hover { color: #f4f6fb; background: rgba(255, 255, 255, 0.06); }
+.drawer-tab.active { background: var(--panel-ice-soft); color: #d9e7ff; box-shadow: inset 0 0 0 1px var(--panel-ice-line); }
+
+.drawer-close {
+  width: 36px; height: 36px; font-family: inherit; font-size: 17px; line-height: 1;
+  color: var(--text-2, #aeb8d6); background: transparent; border: none; border-radius: 10px;
+  cursor: pointer; flex-shrink: 0; transition: background 0.15s ease, color 0.15s ease;
+}
+.drawer-close:hover { background: var(--panel-card-hover); color: #f4f6fb; }
+
+.drawer-body {
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: rgba(148, 168, 205, 0.3) transparent;
+}
+.drawer-body::-webkit-scrollbar { width: 8px; }
+.drawer-body::-webkit-scrollbar-thumb { background: rgba(148, 168, 205, 0.25); border-radius: 4px; border: 2px solid transparent; background-clip: padding-box; }
+.drawer-pane { display: none; }
+.drawer-pane.active { display: block; }
+
+/* ---- 桌面抽屉（右侧，精致近黑蓝面板）---- */
+@media (min-width: 701px) and (pointer: fine) {
+  #side-drawer {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
+    width: var(--drawer-width); max-width: 92vw;
+    background: linear-gradient(180deg, #131c33 0%, var(--panel-bg) 38%, #0c1322 100%);
+    border-left: 1px solid var(--panel-stroke-2);
+    box-shadow: -18px 0 48px rgba(2, 5, 12, 0.55);
+  }
+  #side-drawer.open { animation: drawer-in 0.24s cubic-bezier(0.22, 0.9, 0.3, 1); }
+  @keyframes drawer-in { from { transform: translateX(20px); opacity: 0.55; } }
+  .drawer-header { padding: 14px 14px 12px 16px; }
+  .drawer-body { padding: 16px 14px 24px; }
+}
+
+/* ---- 面板通用内容 ---- */
+.section-title {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; font-weight: 700; letter-spacing: 0.08em;
+  color: var(--text-2, #aeb8d6); margin: 20px 0 10px;
+}
+.section-title:first-child { margin-top: 0; }
+.section-title::before { content: ''; width: 3px; height: 12px; border-radius: 2px; flex-shrink: 0; background: linear-gradient(180deg, var(--panel-ice), #7fa8f0); }
+
+.panel-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
+.panel-row.space-between { justify-content: space-between; }
+.panel-hint { font-size: 12px; color: var(--text-2, #aeb8d6); line-height: 1.65; }
+.empty-note {
+  padding: 14px; border-radius: var(--panel-radius-sm);
+  border: 1px dashed var(--panel-stroke-2); background: rgba(255, 255, 255, 0.02);
+  font-size: 12px; color: var(--text-2, #aeb8d6); line-height: 1.7;
+}
+.field-label { font-size: 12px; color: var(--text-2, #aeb8d6); font-weight: 600; flex-shrink: 0; }
+.btn-group { display: flex; gap: 6px; }
+/* 面板内的次级白色按钮改为冰蓝描边深底（撤销/重做/旋转/目录放置） */
+.btn-group .btn-warm, .catalog-row .btn-warm {
+  color: #e8eefb; background: rgba(63, 82, 122, 0.55);
+  border: 1px solid var(--panel-ice-line); box-shadow: none;
+}
+.btn-group .btn-warm:hover, .catalog-row .btn-warm:hover {
+  background: rgba(76, 98, 146, 0.75); border-color: rgba(156, 196, 255, 0.55);
+  transform: none; box-shadow: none;
+}
+.btn-group .btn-warm:disabled, .catalog-row .btn-warm:disabled {
+  color: #8b95ad; background: rgba(40, 47, 66, 0.6); border-color: var(--panel-stroke);
+  opacity: 0.7; box-shadow: none; transform: none;
+}
+
+/* ---- 编辑面板：选中家具卡片 ---- */
+.sel-body {
+  padding: 12px; border-radius: 14px; margin-bottom: 4px;
+  background: var(--panel-ice-soft); border: 1px solid var(--panel-ice-line);
+}
+.sel-name { font-size: 14px; font-weight: 700; margin-bottom: 8px; overflow-wrap: anywhere; line-height: 1.5; }
+.num-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0; }
+.num-cell { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.num-cell .field-label { font-size: 11px; }
+.num-cell .input.num { width: 100%; flex: none; min-width: 0; }
+
+/* ---- 编辑面板：家具目录（线性图标卡片网格）---- */
+.place-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 10px 12px; margin: 10px 0; border-radius: 14px;
+  background: var(--panel-card); border: 1px solid var(--panel-stroke);
+}
+.place-bar .field-label { margin-right: auto; }
+.catalog-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-content: start; }
+.catalog-group {
+  grid-column: 1 / -1; display: flex; align-items: baseline; gap: 8px;
+  margin: 12px 0 0; font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+  color: var(--text-3, #7e8aab);
+}
+.catalog-group:first-child { margin-top: 0; }
+.catalog-count { font-size: 10px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.85; }
+.catalog-row {
+  display: flex; flex-direction: column; gap: 8px; padding: 10px 10px 12px;
+  border-radius: 14px; background: var(--panel-card); border: 1px solid var(--panel-stroke);
+  transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+}
+.catalog-row:hover { border-color: var(--panel-ice-line); background: var(--panel-card-hover); }
+.catalog-row:active { box-shadow: inset 0 1px 4px #01061555; }
+.catalog-icon { height: 42px; display: flex; align-items: center; justify-content: center; color: #a9c0ea; transition: color 0.18s ease; }
+.catalog-icon svg { width: 60px; height: 40px; display: block; stroke: currentColor; fill: none; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.catalog-row:hover .catalog-icon { color: var(--panel-ice); }
+.catalog-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.catalog-name { font-size: 12px; font-weight: 600; color: var(--text-1, #f4f6fb); line-height: 1.45; overflow-wrap: anywhere; }
+.catalog-size { font-size: 10.5px; color: var(--text-3, #7e8aab); overflow-wrap: anywhere; }
+/* 尺寸/胶囊造型交给 shared.css 的 .btn-warm.sm，这里只定全宽 */
+.catalog-row .btn-warm { width: 100%; }
+
+/* ---- 方案面板：当前方案卡片 + 分享 ---- */
+.plan-hero {
+  padding: 14px; border-radius: var(--panel-radius);
+  background: linear-gradient(165deg, rgba(156, 196, 255, 0.12), rgba(255, 255, 255, 0.03) 58%);
+  border: 1px solid var(--panel-ice-line);
+}
+.plan-hero-title { font-size: 13px; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 2px; }
+.plan-hero .panel-hint { margin-bottom: 4px; }
+.plan-hero .panel-row { margin: 10px 0 0; }
+.plan-hero .input { flex: 1; min-width: 0; }
+.btn-share {
+  min-height: 40px; padding: 9px 16px; font-family: inherit; font-size: 13px; font-weight: 600;
+  color: #d6e4ff; background: var(--panel-ice-soft); border: 1px solid var(--panel-ice-line);
+  border-radius: 14px; cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease;
+}
+.btn-share:hover { background: rgba(156, 196, 255, 0.24); border-color: rgba(156, 196, 255, 0.6); }
+.btn-share:disabled { opacity: 0.45; cursor: not-allowed; }
+.share-box {
+  display: flex; flex-direction: column; gap: 8px; margin-top: 10px; padding: 12px;
+  border-radius: 14px; background: var(--panel-card); border: 1px solid var(--panel-stroke);
+}
+.share-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.share-input { flex: 1; min-width: 0; color: var(--text-2, #aeb8d6); }
+.share-len { font-size: 11px; color: var(--text-3, #7e8aab); }
+
+/* ---- 方案面板：已保存方案列表 ---- */
+.plan-list { display: flex; flex-direction: column; gap: 8px; }
+.plan-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 12px;
+  border-radius: 14px; background: var(--panel-card); border: 1px solid var(--panel-stroke);
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.plan-row:hover { border-color: var(--panel-stroke-2); background: var(--panel-card-hover); }
+.plan-row.current { border-color: var(--panel-ice-line); background: var(--panel-ice-soft); }
+.plan-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+.plan-name {
+  font-size: 13px; font-weight: 700; color: var(--text-1, #f4f6fb); line-height: 1.5;
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; overflow-wrap: anywhere;
+}
+.badge-current { font-size: 10px; font-weight: 700; color: #161d31; background: var(--accent, #e8b36a); border-radius: 999px; padding: 1px 7px; flex-shrink: 0; }
+.plan-meta { font-size: 11px; color: var(--text-3, #7e8aab); overflow-wrap: anywhere; }
+.plan-backup {
+  margin-top: 12px; padding: 12px; border-radius: 14px;
+  border: 1px dashed var(--panel-stroke-2);
+}
+.plan-backup .section-title { margin: 0 0 10px; }
+.plan-backup .panel-row { margin: 0; }
+
+/* ---- 移动端（窄屏 / 触摸）：底部抽屉内容适配（外壳定位与背景由 shared.css 提供）---- */
+@media (max-width: 700px), (pointer: coarse) {
+  .drawer-header { min-height: 48px; padding: 2px 8px 2px 14px; }
+  .drawer-tab { min-height: 44px; }
+  .drawer-close { width: 44px; height: 44px; }
+  .drawer-body { padding: 12px 12px 18px; }
+  /* 特异性需盖过 shared.css 的 .btn-warm.sm（本文件加载在前） */
+  .drawer-body :is(.btn-warm, .btn-warm.sm, .btn-ghost, .btn-ghost.sm, .btn-danger, .btn-share) { min-height: 44px; }
+  .num-grid { grid-template-columns: 1fr 1fr; }
+  .plan-hero { padding: 12px; }
+  .plan-hero .btn-warm { flex: 0 0 auto; min-width: 74px; padding-inline: 14px; }
+  .plan-hero .btn-share { flex: 1; }
+}
+@media (max-width: 340px) {
+  .drawer-body { padding: 10px 10px 16px; }
+  .catalog-list { gap: 6px; }
+  .catalog-icon svg { width: 52px; height: 35px; }
+}

@@ -1,0 +1,100 @@
+{
+  "schema": "home.archive/1",
+  "status": {
+    "label": "示例档案 · 水电资料待补",
+    "asOf": "示例",
+    "note": "仅展示档案结构，所有条目均为示例。"
+  },
+  "records": [
+    {
+      "id": "example-0",
+      "roomId": "living",
+      "category": "drawing",
+      "title": "客厅 · 沙发与茶几间距",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-1",
+      "roomId": "study",
+      "category": "drawing",
+      "title": "书房 · 书桌尺寸",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-2",
+      "roomId": "entry",
+      "category": "drawing",
+      "title": "玄关 · 收纳区分格",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-3",
+      "roomId": "master_bedroom",
+      "category": "reference",
+      "title": "主卧 · 床头柜布置",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-4",
+      "roomId": "bedroom_b",
+      "category": "reference",
+      "title": "次卧 · 衣柜开合",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-5",
+      "roomId": "kitchen",
+      "category": "reference",
+      "title": "厨房 · 工作台布局",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-6",
+      "roomId": "balcony_living",
+      "category": "reference",
+      "title": "阳台 · 绿植摆放",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-7",
+      "roomId": "bath_main",
+      "category": "reference",
+      "title": "主卫 · 镜柜高度",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-8",
+      "roomId": "bath_second_dry",
+      "category": "reference",
+      "title": "干区 · 台面材质",
+      "date": null,
+      "note": "示例记录。可以在本机添加对应的图纸或参考图片。",
+      "ref": null
+    },
+    {
+      "id": "example-utility",
+      "roomId": "living",
+      "category": "utility",
+      "title": "水电资料待补",
+      "date": null,
+      "note": "可在下方录入点位和施工说明。",
+      "ref": null
+    }
+  ]
+}

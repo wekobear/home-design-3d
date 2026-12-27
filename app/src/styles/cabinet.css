@@ -1,0 +1,63 @@
+/* 定制柜立面示意（ui/cabinetPanel.ts）：分列交互与门板开合预览。 */
+
+.cab-panel { display: flex; flex-direction: column; gap: 10px; margin: 10px 0; }
+.cab-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; }
+.cab-title { font-size: 13px; font-weight: 600; color: var(--text-1, #f4f6fb); }
+.cab-size { font-size: 11px; color: var(--text-3, #7e8aab); white-space: nowrap; }
+
+/* 立面：随柜体宽高比伸缩，列宽均分，底色为柜腔暗色 */
+.cab-elevation {
+  display: flex; gap: 4px; width: 100%; padding: 7px;
+  aspect-ratio: var(--cab-ratio, 1.6); max-height: 188px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--panel-stroke, rgba(255, 255, 255, 0.09)); border-radius: 14px;
+}
+.cab-col {
+  position: relative; flex: 1 1 0; min-width: 0; padding: 0; cursor: pointer; overflow: hidden;
+  background: #17110b; border: 1px solid rgba(196, 164, 120, 0.3); border-radius: 5px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.cab-col:hover { border-color: var(--accent, #e8b36a); }
+.cab-col:active { transform: scale(0.985); }
+.cab-col > span { position: absolute; inset: 2px; display: block; }
+
+/* 门板 / 抽屉面板：跟随配色（--cab-door 由面板按当前 finish 注入） */
+.cab-leaf, .cab-front {
+  background: var(--cab-door, #e6cfb1); border-radius: 4px;
+  box-shadow: inset -2px -3px 6px rgba(70, 45, 12, 0.32), inset 1px 1px 2px rgba(255, 255, 255, 0.35);
+  transition: transform 0.5s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+.cab-hinge-l .cab-leaf { transform-origin: left center; }
+.cab-hinge-r .cab-leaf { transform-origin: right center; }
+.cab-elevation.is-open .cab-hinge-l .cab-leaf { transform: perspective(420px) rotateY(-74deg); }
+.cab-elevation.is-open .cab-hinge-r .cab-leaf { transform: perspective(420px) rotateY(74deg); }
+
+.cab-handle-v {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 3px; height: 34%;
+  background: #b98d58; border-radius: 2px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+.cab-hinge-l .cab-handle-v { right: 7%; }
+.cab-hinge-r .cab-handle-v { left: 7%; }
+
+.cab-col > .cab-open, .cab-col > .cab-drawers { display: flex; flex-direction: column; gap: 2px; }
+.cab-drawers .cab-front { position: relative; flex: 1 1 0; min-height: 0; }
+.cab-handle-h {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: 46%; height: 3px; background: #b98d58; border-radius: 2px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+/* 开放格：深腔 + 层板线 */
+.cab-open { background: linear-gradient(180deg, #17110b, #241b12); }
+.cab-open .cab-shelf { flex: 1 1 0; min-height: 0; border-bottom: 2px solid rgba(214, 182, 138, 0.45); }
+.cab-open .cab-shelf:last-child { border-bottom: none; }
+
+.cab-toolbar { display: flex; flex-wrap: wrap; gap: 6px; }
+.cab-hint { margin: 0; }
+
+@media (prefers-reduced-motion: reduce) { .cab-leaf { transition: none; } }
+
+#side-drawer .cab-elevation .cab-col { min-width:0; }
+#side-drawer .cab-toolbar button { padding-inline:6px; font-size:12px; flex:1 1 auto; }
+.cab-toolbar button[aria-pressed=true] { color: var(--accent-cool); border-color: currentColor; }
+@media (max-width:700px) { .cab-elevation { max-height:145px; } }

@@ -1,0 +1,130 @@
+{
+  "schema": "assets.catalog/1",
+  "source": {
+    "name": "Kenney Furniture Kit (2.0)",
+    "url": "https://kenney.nl/assets/furniture-kit",
+    "downloadUrl": "https://kenney.nl/media/pages/assets/furniture-kit/440e0608a4-1677580847/kenney_furniture-kit.zip",
+    "author": "Kenney (www.kenney.nl)",
+    "license": "Creative Commons Zero, CC0 1.0 Universal",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/",
+    "licenseFile": "models/kenney-furniture-kit-License.txt",
+    "note": "从 140 个模型中选用 12 个，几何未修改；材质颜色在运行时按下方 recolor 表统一调整为奶油/橡木色调，以贴近本项目法式奶油风。模型为示意外形，不代表实际购买家具。"
+  },
+  "recolor": {
+    "f3cca8": "bd936e",
+    "f9a39e": "e0c4a9",
+    "cd9491": "a1765c",
+    "dfeaec": "a5b7c9",
+    "76eac8": "588677"
+  },
+  "assets": [
+    {
+      "id": "sofa_long",
+      "name": "三人沙发（示意）",
+      "category": "沙发",
+      "glb": "models/sofa_long.glb",
+      "baseSize": { "w": 0.98, "d": 0.82, "h": 0.46 },
+      "defaultSize": { "w": 2.0, "d": 0.95, "h": 0.8 },
+      "sourceModel": "loungeSofaLong.glb"
+    },
+    {
+      "id": "sofa_double",
+      "name": "双人沙发（示意）",
+      "category": "沙发",
+      "glb": "models/sofa_double.glb",
+      "baseSize": { "w": 0.98, "d": 0.41, "h": 0.46 },
+      "defaultSize": { "w": 1.5, "d": 0.85, "h": 0.75 },
+      "sourceModel": "loungeSofa.glb"
+    },
+    {
+      "id": "lounge_chair",
+      "name": "休闲单椅（示意）",
+      "category": "沙发",
+      "glb": "models/lounge_chair.glb",
+      "baseSize": { "w": 0.49, "d": 0.41, "h": 0.46 },
+      "defaultSize": { "w": 0.75, "d": 0.7, "h": 0.75 },
+      "sourceModel": "loungeChair.glb"
+    },
+    {
+      "id": "coffee_table",
+      "name": "茶几（示意）",
+      "category": "桌几",
+      "glb": "models/coffee_table.glb",
+      "baseSize": { "w": 0.661, "d": 0.4, "h": 0.23 },
+      "defaultSize": { "w": 1.0, "d": 0.6, "h": 0.45 },
+      "sourceModel": "tableCoffee.glb"
+    },
+    {
+      "id": "dining_table",
+      "name": "餐桌（示意）",
+      "category": "桌几",
+      "glb": "models/dining_table.glb",
+      "baseSize": { "w": 0.841, "d": 0.447, "h": 0.327 },
+      "defaultSize": { "w": 1.4, "d": 0.8, "h": 0.75 },
+      "sourceModel": "table.glb"
+    },
+    {
+      "id": "dining_table_oval",
+      "name": "椭圆餐桌（示意）",
+      "category": "桌几",
+      "glb": "models/dining_table_oval.glb",
+      "baseSize": { "w": 0.693, "d": 0.8, "h": 0.367 },
+      "defaultSize": { "w": 1.1, "d": 1.3, "h": 0.75 },
+      "sourceModel": "tableRound.glb"
+    },
+    {
+      "id": "side_table",
+      "name": "床头柜/边几（示意）",
+      "category": "桌几",
+      "glb": "models/side_table.glb",
+      "baseSize": { "w": 0.534, "d": 0.222, "h": 0.384 },
+      "defaultSize": { "w": 0.5, "d": 0.42, "h": 0.5 },
+      "sourceModel": "sideTableDrawers.glb"
+    },
+    {
+      "id": "chair",
+      "name": "餐椅（示意）",
+      "category": "坐具",
+      "glb": "models/chair.glb",
+      "baseSize": { "w": 0.2, "d": 0.2, "h": 0.455 },
+      "defaultSize": { "w": 0.45, "d": 0.48, "h": 0.85 },
+      "sourceModel": "chairRounded.glb"
+    },
+    {
+      "id": "bed_double",
+      "name": "双人床（示意）",
+      "category": "床",
+      "glb": "models/bed_double.glb",
+      "baseSize": { "w": 0.956, "d": 1.125, "h": 0.375 },
+      "defaultSize": { "w": 1.5, "d": 2.0, "h": 0.55 },
+      "sourceModel": "bedDouble.glb"
+    },
+    {
+      "id": "rug_rect",
+      "name": "矩形地毯（示意）",
+      "category": "地毯布艺",
+      "glb": "models/rug_rect.glb",
+      "baseSize": { "w": 1.57, "d": 0.92, "h": 0.01 },
+      "defaultSize": { "w": 2.0, "d": 1.4, "h": 0.012 },
+      "sourceModel": "rugRectangle.glb"
+    },
+    {
+      "id": "tv_cabinet",
+      "name": "电视柜（示意）",
+      "category": "柜体",
+      "glb": "models/tv_cabinet.glb",
+      "baseSize": { "w": 0.8, "d": 0.25, "h": 0.31 },
+      "defaultSize": { "w": 1.6, "d": 0.4, "h": 0.45 },
+      "sourceModel": "cabinetTelevision.glb"
+    },
+    {
+      "id": "plant",
+      "name": "盆栽绿植（示意）",
+      "category": "绿植",
+      "glb": "models/plant.glb",
+      "baseSize": { "w": 0.212, "d": 0.241, "h": 0.654 },
+      "defaultSize": { "w": 0.45, "d": 0.5, "h": 1.15 },
+      "sourceModel": "pottedPlant.glb"
+    }
+  ]
+}

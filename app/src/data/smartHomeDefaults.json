@@ -1,0 +1,28 @@
+{
+  "source": "本地演示模拟，位置与读数仅供演示",
+  "rooms": {
+    "living":          { "center": [2.15,-2.5], "main": 82, "strip": 30, "mood": 0, "occupied": true },
+    "master_bedroom":  { "center": [2.3,-6.35], "main": 0, "strip": 0, "mood": 36, "occupied": false },
+    "bedroom_b":       { "center": [-4.85,-5], "main": 0, "strip": 0, "mood": 0, "occupied": false },
+    "study":           { "center": [3.5,0.7], "main": 72, "strip": 0, "mood": 0, "occupied": true },
+    "kitchen":         { "center": [-3.45,0], "main": 70, "strip": 0, "mood": 0, "occupied": false },
+    "balcony_living":  { "center": [-4,-2.02], "main": 0, "strip": 24, "mood": 0, "occupied": false },
+    "entry":           { "center": [-0.55,-0.05], "main": 55, "strip": 0, "mood": 0, "occupied": false },
+    "bath_main":       { "center": [-0.55,-7], "main": 0, "strip": 0, "mood": 0, "occupied": false },
+    "bath_second_dry": { "center": [-2.5,-4.99], "main": 0, "strip": 0, "mood": 0, "occupied": false },
+    "bath_second_wet": { "center": [-2.25,-6], "main": 0, "strip": 0, "mood": 0, "occupied": false }
+  },
+  "climate": { "on": true, "mode": "cool", "target": 25, "current": 26.4, "humidity": 57 },
+  "fridge": { "fresh": 4, "frozen": -18, "mode": "normal", "door": false },
+  "vacuum": { "dock": [1.17,-3.63], "battery": 96 },
+  "cameras": {
+    "living": { "name": "客厅", "point": [4.88,-3.61], "aim": [2.35,-2.18], "online": true },
+    "entry":  { "name": "玄关", "point": [1.28,0.52], "aim": [-0.68,-0.56], "online": true },
+    "nest":   { "name": "猫窝区", "point": [-6.14,-2.56], "aim": [-4.14,-1.83], "online": true }
+  },
+  "cats": {
+    "orange": { "name": "橘宝", "route": ["living","master_bedroom","tower","balcony_living"] },
+    "black": { "name": "黑米", "route": ["balcony_living","tower","living","master_bedroom"] }
+  },
+  "tower": [-5.73,-1.92]
+}

@@ -1,0 +1,30 @@
+[build]
+  publish = "app/dist"
+  command = "npm ci --prefix app && npm run build --prefix app"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# /models/* 保留原始（非哈希）文件名：不可 immutable，否则模型更新后浏览器
+# 仍读一年陈旧缓存。改为条件复用——每次协商（Netlify 附带 ETag），未变则 304。
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[dev]
+  command = "npm --prefix app run preview -- --port 8891 --strictPort"
+  targetPort = 8891
+  framework = "#custom"
+  autoLaunch = false

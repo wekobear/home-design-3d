@@ -1,0 +1,21 @@
+{
+  "schema": "home.layout/1",
+  "name": "初始示意布局",
+  "updatedAt": "2026-12-03T00:00:00+08:00",
+  "note": "交付时的初始摆放：客厅以视听墙（客厅-主卧墙，3.2m 段）为电视墙，沙发对向；R1 西区为餐桌区；主卧双床+床头柜。所有尺寸为常用示意尺寸，非实际购买家具。",
+  "items": [
+    { "id": "f_tv_1", "assetId": "tv_cabinet", "roomId": "living", "x": 2.5, "z": -4.2, "rotY": 0, "w": 1.6, "d": 0.4, "h": 0.45 },
+    { "id": "f_sofa_1", "assetId": "sofa_long", "roomId": "living", "x": 4.05, "z": -1.75, "rotY": 180, "w": 1.8, "d": 0.95, "h": 0.8 },
+    { "id": "f_coffee_1", "assetId": "coffee_table", "roomId": "living", "x": 3.95, "z": -2.9, "rotY": 0, "w": 1.0, "d": 0.6, "h": 0.45 },
+    { "id": "f_rug_1", "assetId": "rug_rect", "roomId": "living", "x": 3.95, "z": -2.75, "rotY": 0, "w": 1.9, "d": 1.3, "h": 0.012 },
+    { "id": "f_plant_1", "assetId": "plant", "roomId": "living", "x": 4.72, "z": -1.2, "rotY": 0, "w": 0.45, "d": 0.5, "h": 1.15 },
+    { "id": "f_dtable_1", "assetId": "dining_table_oval", "roomId": "living", "x": -0.55, "z": -2.7, "rotY": 90, "w": 1.1, "d": 1.3, "h": 0.75 },
+    { "id": "f_chair_1", "assetId": "chair", "roomId": "living", "x": -0.95, "z": -3.62, "rotY": 0, "w": 0.45, "d": 0.48, "h": 0.85 },
+    { "id": "f_chair_2", "assetId": "chair", "roomId": "living", "x": -0.15, "z": -3.62, "rotY": 0, "w": 0.45, "d": 0.48, "h": 0.85 },
+    { "id": "f_chair_3", "assetId": "chair", "roomId": "living", "x": -0.95, "z": -1.8, "rotY": 180, "w": 0.45, "d": 0.48, "h": 0.85 },
+    { "id": "f_chair_4", "assetId": "chair", "roomId": "living", "x": -0.15, "z": -1.8, "rotY": 180, "w": 0.45, "d": 0.48, "h": 0.85 },
+    { "id": "f_bed_1", "assetId": "bed_double", "roomId": "master_bedroom", "x": 2.6, "z": -6.85, "rotY": 0, "w": 1.5, "d": 2.0, "h": 0.55 },
+    { "id": "f_side_1", "assetId": "side_table", "roomId": "master_bedroom", "x": 1.55, "z": -7.6, "rotY": 0, "w": 0.5, "d": 0.42, "h": 0.5 },
+    { "id": "f_side_2", "assetId": "side_table", "roomId": "master_bedroom", "x": 3.65, "z": -7.6, "rotY": 0, "w": 0.5, "d": 0.42, "h": 0.5 }
+  ]
+}

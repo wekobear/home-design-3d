@@ -1,0 +1,52 @@
+/* 自由测量：屏幕空间 SVG 覆盖层由 measure.ts 的 project() 随相机刷新，自身不接收指针。 */
+.msr-svg {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 6; overflow: hidden;
+}
+.msr-halo { stroke: rgba(9, 13, 24, 0.6); stroke-width: 4; stroke-linecap: round; }
+.msr-line { stroke: var(--accent, #e8b36a); stroke-width: 1.6; stroke-linecap: round; }
+.msr-dot { fill: var(--accent, #e8b36a); stroke: rgba(9, 13, 24, 0.85); stroke-width: 2; }
+.msr-ring {
+  fill: none; stroke: var(--accent, #e8b36a); stroke-width: 2;
+  transform-box: fill-box; transform-origin: center;
+  animation: msr-pulse 1.5s ease-out infinite;
+}
+.msr-core { fill: #ffd48e; stroke: rgba(9, 13, 24, 0.85); stroke-width: 2; }
+@keyframes msr-pulse {
+  from { transform: scale(0.9); opacity: 0.95; }
+  to { transform: scale(2.1); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .msr-ring { animation: none; } }
+.msr-label {
+  text-anchor: middle;
+  font: 600 12px/1.25 var(--font-stack, sans-serif);
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke; stroke: rgba(10, 14, 26, 0.88); stroke-width: 3.5px; stroke-linejoin: round;
+}
+.msr-main { fill: #ffd48e; }
+.msr-sub { fill: #c9d4ee; font-size: 10.5px; font-weight: 500; }
+
+/* 面板内的状态区：操作指引 + 随选点刷新的读数。 */
+.msr-status {
+  display: flex; flex-direction: column; gap: 8px; padding: 11px 13px;
+  border-radius: var(--radius-sm, 12px);
+  background: var(--glass-soft, rgba(255, 255, 255, 0.055));
+  border: 1px solid var(--stroke, rgba(255, 255, 255, 0.1));
+  color: var(--text-1, #f4f6fb); font-size: 12px; line-height: 1.6;
+}
+.msr-hint { margin: 0; color: var(--text-2, #aeb8d6); }
+.msr-hint[data-warn] { color: #ffb59e; }
+.msr-readout { display: flex; gap: 7px; }
+.msr-cell {
+  flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px;
+  padding: 7px 10px; border-radius: 9px; background: rgba(255, 255, 255, 0.05);
+}
+.msr-cell small { color: var(--text-3, #7e8aab); font-size: 11px; white-space: nowrap; }
+.msr-cell b {
+  font-size: 14px; font-weight: 650; white-space: nowrap;
+  font-variant-numeric: tabular-nums; color: var(--accent, #e8b36a);
+}
+@media (max-width: 480px) {
+  .msr-readout { flex-wrap: wrap; }
+  .msr-cell b { font-size: 13px; }
+}
