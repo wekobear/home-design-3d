@@ -5,6 +5,9 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { preview } from 'vite';
 import { chromium } from 'playwright';
+import { tsImport } from 'tsx/esm/api';
+
+const { furnitureCatalog } = await tsImport('../../src/data/furnitureCatalog.ts',import.meta.url);
 
 const root = 'http://127.0.0.1:5229/';
 const planKey = 'home3d.planStore.v1';
@@ -307,6 +310,8 @@ async function check(browser, width, height) {
       return items.size >= 13;
     });
     await lighting('night');
+    await click('#btn-iso');
+    await lighting('night');
     await audit('night');
     await capture('night');
     await click('#btn-toggle-walls');
@@ -330,8 +335,14 @@ async function check(browser, width, height) {
     if (!mobile) await page.mouse.move(4,4);
     await wait(300);
     await audit('staging night');
-    const sketches = await loc('.stage-card .symbol:first-child path').evaluateAll(paths => paths.map(p => p.getAttribute('d')));
-    assert.equal(new Set(sketches).size,16);
+    const cards = await loc('.stage-card').evaluateAll(nodes => nodes.map(card => ({
+      id:card.dataset.asset, path:card.querySelector('.symbol:first-child[viewBox="0 0 64 40"] path')?.getAttribute('d'),
+    })));
+    const expected = furnitureCatalog.map(asset => asset.id);
+    assert.deepEqual(cards.map(card => card.id).sort(), expected.sort());
+    assert.equal(new Set(expected).size, expected.length, '家具目录 ID 重复');
+    assert.ok(cards.every(card => card.path?.trim()), '有家具缺少专用图标');
+    assert.equal(new Set(cards.map(card => card.path)).size, expected.length, '家具图标路径重复');
     await capture('staging');
     await click('#btn-toggle-view');
     await wait(520);
@@ -432,6 +443,13 @@ async function check(browser, width, height) {
     assert.match(gl,/Metal/);
     assert.doesNotMatch(gl,/SwiftShader/);
     await audit('tour');
+    // The illustrated plan already names every room. Exercise the CSS2D
+    // label toggle in its actual 3D view, then return to the original plan.
+    await loc('.plan-board [data-space] text').first().waitFor();
+    await click('#btn-iso');
+    await lighting('night');
+    await click('#btn-toggle-labels');
+    await loc('.room-label:visible').first().waitFor({state:'hidden'});
     await click('#btn-toggle-labels');
     await loc('.room-label:visible').first().waitFor();
     assert.ok(await loc('.room-label:visible').evaluateAll(nodes => nodes.every(el => {
@@ -441,12 +459,15 @@ async function check(browser, width, height) {
         rect.width >= 44 - 1e-4 && rect.height >= 44 - 1e-4;
     })));
     await click('#btn-toggle-labels');
+    await click('#btn-toggle-view');
+    await lighting('plan');
     await click(plans);
     await wait(300);
     await lighting('blueprint');
     await loop();
-    const save = async name => { await page.getByLabel('方案名称').fill(name); await click(btn('保存')); };
-    const loadPlan = name => click(loc('.plan-row').filter({hasText:name}).locator('.btn-warm'));
+    const settled = () => loc('.drawer-pane[data-tab=plans][aria-busy=false]').waitFor({state:'attached'});
+    const save = async name => { await page.getByLabel('方案名称').fill(name); await click(btn('保存')); await settled(); };
+    const loadPlan = async name => { await click(loc('.plan-row').filter({hasText:name}).locator('.btn-warm')); await settled(); };
     const status = () => loc('.plan-hero .panel-hint').innerText();
     const share = async name => {
       await click('.btn-share');
@@ -567,6 +588,7 @@ async function check(browser, width, height) {
     });
     await checkPrompt(() => importPlan(larger),true,'导入');
     await loc('#share-banner').waitFor({state:'hidden'});
+    await settled();
     const alert = await page.evaluate(() => {
       const el = document.querySelector('#toasts .toast-error[role=alert]');
       const rect = el?.getBoundingClientRect();
@@ -662,7 +684,6 @@ async function check(browser, width, height) {
     await click('[data-asset=sofa_double]');
     await requested;
     await mode('xray');
-    const response = page.waitForResponse(asset);
     // Compare the complete central furniture region. Shadows on the outer
     // 10 px of the canvas belong to adjacent HUD controls, not the scene.
     const canvas = async () => {
@@ -678,7 +699,33 @@ async function check(browser, width, height) {
       }
       assert.fail('X 光画布未稳定');
     };
-    const before = await canvas();
+    // Keep a failed baseline assertion visible. An outstanding response
+    // waiter otherwise rejects on teardown and masks the original error.
+    let before;
+    try { before = await canvas(); }
+    catch (error) { release(); throw error; }
+    // A material can already have its X-ray settings before the next draw.
+    // Require the visible sofa in a completed screen pass before taking the
+    // existing two-frame pixel comparison, even on a busy compositor.
+    await page.evaluate(() => {
+      const scene = window.homeScene, previous = scene.onAfterRender;
+      scene.onAfterRender = function(renderer,...args) {
+        previous.call(this,renderer,...args);
+        if (renderer.getRenderTarget()) return;
+        let drawn = false;
+        scene.traverseVisible(object => {
+          if (object.userData.assetId === 'sofa_double') object.traverseVisible(child => {
+            if (child.isMesh && child.material.transparent && !child.material.depthWrite &&
+                child.material.opacity <= .091) drawn = true;
+          });
+        });
+        if (drawn) {
+          scene.onAfterRender = previous;
+          requestAnimationFrame(() => { window.lateSofaPainted = true; });
+        }
+      };
+    });
+    const response = page.waitForResponse(asset);
     release();
     assert.ok((await response).ok());
     await page.waitForFunction(() => {
@@ -690,6 +737,7 @@ async function check(browser, width, height) {
       });
       return surfaces.length > 0 && surfaces.every(m => m.transparent && !m.depthWrite && m.opacity <= .091);
     });
+    await page.waitForFunction(() => window.lateSofaPainted);
     const late = await canvas();
     await capture('late');
     assert.notEqual(before,late,'模型未挂载');
@@ -718,7 +766,7 @@ async function check(browser, width, height) {
     await click('.sh-grid button:last-child');
     await focus('[aria-label=照明房间]');
     await click('#room-nav [data-room=living]');
-    await click('#room-nav .nav-chip:first-child');
+    await click('#room-nav > .nav-chip:first-child[data-room=__all__]');
     await wait(800);
     await tab('robot');
     await page.getByLabel('清扫房间').selectOption('study');
@@ -786,11 +834,30 @@ async function check(browser, width, height) {
     await click('#btn-toggle-view');
     await wait(500);
     await audit('security 2D',4);
+    await page.evaluate(() => {
+      document.querySelector('[data-section=cats]').addEventListener('click', () => {
+        window.catPinsOnSwitch = document.querySelectorAll('.sh-pin.sh-cat:not([hidden])').length;
+      }, { once:true });
+    });
     await tab('cats');
-    await wait(230);
+    assert.equal(await page.evaluate(() => window.catPinsOnSwitch),2,tag+' cats on tab change');
     await audit('cats 2D',3);
+    // A settled screenshot misses a blank frame during projection flight.
+    await page.evaluate(() => {
+      document.querySelector('#btn-iso').addEventListener('click', () => {
+        window.catPinFrames = [];
+        requestAnimationFrame(function sample() {
+          const count = document.querySelectorAll('.sh-pin:not([hidden])').length;
+          window.catPinFrames.push(count);
+          if (window.homeCamera?.isPerspectiveCamera && window.homeCamera.fov === 42) window.catViewReady = true;
+          else requestAnimationFrame(sample);
+        });
+      }, { once:true });
+    });
     await click('#btn-iso');
-    await wait(500);
+    await page.waitForFunction(() => window.catViewReady);
+    const frames = await page.evaluate(() => window.catPinFrames);
+    assert.ok(frames.length && frames.every(count => count === 3),tag+' cats transition '+frames);
     await audit('cats 3D',3);
     await esc(entry('smart'));
     console.log(tag,'B6–B9 robot, breakpoint, hit areas, pins and focus passed');

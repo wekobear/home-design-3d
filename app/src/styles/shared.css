@@ -62,7 +62,7 @@ textarea.input { resize: vertical; line-height: 1.6; }
   position: absolute; top: 90px; left: 50%; transform: translate(-50%, -16px); z-index: 30;
   display: none; align-items: center; gap: 10px; width: max-content; max-width: min(680px, calc(100vw - 32px)); padding: 11px 16px;
   background: var(--glass-strong); font-size: 12px; border-radius: var(--radius-md); border-color: rgba(232, 179, 106, 0.4);
-  box-shadow: var(--shadow-card); opacity: 0; pointer-events: none; transition: all 0.3s ease;
+  box-shadow: var(--shadow-card); opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
 }
 #share-banner.show { display: flex; opacity: 1; pointer-events: auto; transform: translate(-50%, 0); }
 #share-banner-text { line-height: 1.55; overflow-wrap: anywhere; }
@@ -76,9 +76,10 @@ textarea.input { resize: vertical; line-height: 1.6; }
 }
 .toast {
   display: flex; align-items: center; gap: 8px; padding: 10px 18px; font-size: 12px;
-  background: var(--glass-strong); border-color: var(--stroke-strong); border-radius: 16px; box-shadow: var(--shadow-card);
+  background: #10192cf5; max-width: 100%; overflow-wrap: anywhere; border-color: var(--stroke-strong); border-radius: 16px; box-shadow: var(--shadow-card);
   opacity: 0; transform: translateY(8px); transition: all 0.25s ease; pointer-events: auto; cursor: pointer;
 }
+.toast { border: var(--line); }
 .toast.show { opacity: 1; transform: translateY(0); }
 .toast-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-cool); flex-shrink: 0; }
 .toast-error .toast-dot { background: var(--danger); }
@@ -89,10 +90,14 @@ textarea.input { resize: vertical; line-height: 1.6; }
 #share-banner .banner-close { position: static; flex: 0 0 44px; color: var(--text-2); font-size: 13px; }
 .drawer-body #share-banner.show { position: static; transform: none; width: 100%; margin: 0 0 12px; box-shadow: none; }
 .drawer-body:has(.drawer-pane.active[data-tab="plans"]) #share-banner-save { display: none; }
-#room-nav { --fade-left: 0px; --fade-right: 0px;
-  mask-image: linear-gradient(to right, transparent, black var(--fade-left), black calc(100% - var(--fade-right)), transparent);
+.room-strip { --fade-right: 0px;
+  display: flex; min-width: 0; gap: inherit; overflow: auto hidden;
+  scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory;
+  mask-image: linear-gradient(to right, black calc(100% - var(--fade-right)), transparent);
 }
-#room-nav.more-right { --fade-right: 25px; }
+.room-strip .nav-chip { scroll-snap-align: start; }
+.more-right .room-strip { --fade-right: 18px; }
+.room-strip .nav-chip:focus-visible { outline-offset: -3px; }
 
 body {
   --gutter: clamp(18px, 2.45vw, 48px);
@@ -122,7 +127,7 @@ button:disabled { cursor: default; }
 .loading-bar { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cedaff36; border-top-color: #fff; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 #side-drawer[aria-hidden="true"] { display:none; }
-#room-nav,.tools,.hud-controls,#panel-entries button,.room-label,#share-banner,.toast {
+#room-nav,.tools,.hud-controls,#panel-entries button,.room-label,#share-banner {
   background: var(--surface); border: var(--line); box-shadow: 0 8px 22px #060e1f29, 0 2px 4px #060e1f22;
 }
 .room-label { font-size: 12px; font-weight: 550; padding: 5px 10px; border-radius: 9px; white-space: nowrap; }
@@ -183,10 +188,10 @@ button:disabled { cursor: default; }
 #room-nav {
   position: absolute; left: calc((100% - var(--inspector)) / 2); transform: translateX(-50%);
   bottom: max(21px, env(safe-area-inset-bottom)); z-index: 10;
-  max-width: calc(100% - var(--inspector) - 36px); width: max-content; overflow: auto hidden;
-  border-radius: 24px; padding: 7px; gap: 3px; scrollbar-width: none; overscroll-behavior-x: contain;
+  max-width: calc(100% - var(--inspector) - 36px); width: max-content;
+  border-radius: 24px; padding: 7px; gap: 3px;
 }
-#room-nav::-webkit-scrollbar { display: none; }
+.room-strip::-webkit-scrollbar { display: none; }
 .nav-chip {
   color: #bbcbe3; flex-direction: column; justify-content: center; gap: 6px; min-width: clamp(63px, 5.35vw, 93px);
   flex: 0 0 auto; border-radius: 17px; padding: 9px 12px; font-size: 12px; line-height: 17px;
@@ -205,11 +210,25 @@ button:disabled { cursor: default; }
 #toasts { bottom: 114px; left: calc((100% - var(--inspector)) / 2); }
 body.drawer-open #panel-entries { display: none; }
 body:has(> #share-banner.show) #canvas-container { top: 163px; }
-@media (min-width:701px) and (pointer:fine) {
+@media (min-width:701px) and (pointer:fine) and (min-height:531px) {
+  /* A long shared name must leave the lighting column and the tools free. */
+  body > #share-banner.show { max-width: min(680px, calc(100% - 2 * (var(--gutter) + 288px))); }
+  body > #share-banner #share-banner-text { display:flex; white-space:nowrap; }
+  body > #share-banner .share-name { min-width:0; overflow:hidden; text-overflow:ellipsis; }
   body.drawer-open { --inspector: var(--drawer-width); }
   body.drawer-open .hud { justify-content: flex-end; padding-right: var(--gutter); }
   body.drawer-open #canvas-container { right: calc(var(--inspector) + 67px); }
   body.drawer-open .tools { right: calc(var(--inspector) + 10px); }
+}
+@media (min-width:701px) and (max-width:1100px) and (pointer:fine) and (min-height:531px) {
+  /* Share the second HUD row with the workspace switch instead of stacking
+     the banner over it. The plan and tour keep their usual two-row inset. */
+  body:has(> #share-banner.show) .hud .workspace-switch { left:var(--gutter);right:auto }
+  body > #share-banner.show {
+    top:80px; left:auto; right:96px; transform:none; padding:3px 8px 3px 12px;
+    max-width:min(680px,calc(100% - var(--gutter) - 356px));
+  }
+  body:has(> #share-banner.show) #canvas-container {top:138px}
 }
 @media (max-width:1000px) {
   .identity {gap: 9px;}
@@ -224,7 +243,7 @@ body:has(> #share-banner.show) #canvas-container { top: 163px; }
   body.drawer-open .hud .hud-title {display:none;}
   body.drawer-open .identity {max-width: 88px;}
 }
-@media (max-width:700px), (pointer:coarse) {
+@media (max-width:700px), (pointer:coarse), (max-height:530px) and (orientation:landscape) {
   body {
     --edge-left: max(12px, env(safe-area-inset-left));
     --edge-right: max(12px, env(safe-area-inset-right));
@@ -269,6 +288,10 @@ body:has(> #share-banner.show) #canvas-container { top: 163px; }
   #share-banner .share-summary { flex: 1; }
   #share-banner .banner-close { border: 1px solid var(--stroke-strong); border-radius: 11px; }
   #share-banner-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 17px; }
+  body > #share-banner .share-name {
+    display: inline-block; max-width: calc(100% - 7em); vertical-align: bottom;
+    overflow: hidden; text-overflow: ellipsis;
+  }
   #share-banner .banner-btn { min-height: 44px; min-width: 48px; padding: 4px 9px; border-radius: 11px; }
   .drawer-body #share-banner.show { margin: 0 0 10px; padding: 6px 5px 6px 10px; }
   .drawer-body #share-banner-text { white-space: normal; overflow-wrap: anywhere; }
@@ -282,7 +305,9 @@ body:has(> #share-banner.show) #canvas-container { top: 163px; }
     max-height: calc(var(--visible-height, 100dvh) - 12px);
   }
 }
-@media (max-height: 530px) and (orientation: landscape) and (pointer: coarse) {
+/* The compact drawer uses auto height in landscape. Anchor both edges
+   for narrow windows too, including those with a mouse or trackpad. */
+@media (max-height: 530px) and (orientation: landscape) {
   .hud { top: max(4px, env(safe-area-inset-top)); }
   #side-drawer {
     width: min(380px, 51%); left: auto; top: max(4px, env(safe-area-inset-top));
@@ -309,7 +334,7 @@ body:has(> #share-banner.show) #canvas-container { top: 163px; }
   .identity { max-width: calc(100% - 140px); }
   body:has([data-tab="archive"]) .tools #btn-focus { display: none; }
 }
-@media (max-height: 530px) and (orientation: landscape) and (pointer: coarse) {
+@media (max-height: 530px) and (orientation: landscape) {
   #room-nav { height: 50px; padding: 2px 4px; border-radius: 18px; }
   #room-nav .nav-chip { height: 44px; flex-direction: row; min-width: 56px; gap: 5px; }
   #room-nav .symbol, .identity .mark, .hud-title { display: none; }
@@ -348,7 +373,7 @@ body.no-webgl #loading { padding:24px; text-align:center; }
 body.room-view:not(.focus-mode) #canvas-container {
   mask-image: linear-gradient(transparent, #000 6%, #000 94%, transparent);
 }
-@media (min-width:701px) and (max-width:900px) and (pointer:fine) {
+@media (min-width:701px) and (max-width:900px) and (pointer:fine) and (min-height:531px) {
   :root { --drawer-width:336px; }
 }
 .touch-gestures:not([hidden]) {
@@ -373,6 +398,8 @@ body.focus-mode .touch-gestures { display: none; }
   }
   @media (min-width:360px) {
     .touch-gestures::after { content: "轻点放大 · 单指旋转 · 双指平移或缩放"; }
+    .touch-gestures[data-label-action=select]::after { content: "点标签选房 · 点左上角进入室内"; }
+    .touch-gestures[data-label-action=enter]::after { content: "点标签进入室内 · 底栏选房"; }
   }
   .touch-gestures:has([aria-pressed=true])::after { content: "角度已固定 · 再点「平移」恢复旋转"; }
 }
@@ -386,7 +413,7 @@ body.focus-mode .touch-gestures { display: none; }
 @media (max-width:700px) and (orientation:portrait), (pointer:coarse) and (min-height:531px) {
   body:not(.focus-mode) .tools button { height: 50px; justify-items:center; gap: 3px; }
   .tools .symbol { width: 19px; height: 19px; }
-  .tool-name { font-size: 10px; font-weight: 500; line-height: 12px; }
+  .tool-name { font-size: 11px; font-weight: 500; line-height: 13px; }
   body.focus-mode .tool-name { display: none; }
   #panel-entries { bottom: calc(var(--dock-bottom) + 94px); }
   #panel-entries button { padding-inline: 12px; }
@@ -407,6 +434,31 @@ body.focus-mode .touch-gestures { display: none; }
   .tools button { width:36px; }
 }
 
-#room-nav .nav-chip:first-child { position: sticky; left: 0; z-index: 1; }
-#room-nav.more-left .nav-chip:first-child { box-shadow: -10px 0 0 0 #18243b, 4px 0 8px #09132952; }
-#room-nav.more-left .nav-chip:first-child:not(.active) { background: #223353; }
+.model-status { font-size: 13px; line-height: 1.5; color: #ffdba6; overflow-wrap: anywhere; }
+#canvas-container > .model-status {
+  position: absolute; z-index: 8; left: 50%; transform: translateX(-50%); bottom: 12%;
+  padding: 8px 14px; border-radius: 14px; background: #111b30f5;
+  width: max-content; max-width: calc(100% - 24px); pointer-events: none;
+}
+body.drawer-open #canvas-container > .model-status { top: 8px; bottom: auto; }
+body:has(.drawer-pane[data-tab=plans].active).drawer-open #canvas-container > .model-status,
+body.view-paper #canvas-container > .model-status { display: none; }
+body.inside-room #canvas-container > .model-status { bottom: 50%; }
+@media (max-width: 700px), (pointer: coarse), (max-height:530px) and (orientation:landscape) {
+  /* Place notifications in the measured gap between the tour dock and the
+     lighting sheet. The gap moves on rotation and in read-only previews. */
+  body:is(.sun-open,.inside-room,.drawer-open) #toasts {
+    left: calc((100% - var(--canvas-right, 0px) + env(safe-area-inset-left)) / 2);
+    max-width: calc(100% - var(--canvas-right, 0px) - env(safe-area-inset-left) - 18px);
+  }
+  body.inside-room:not(.sun-open) #toasts { top: calc(var(--canvas-top, 135px) + 56px); bottom: auto; }
+  body.sun-open #toasts { bottom: calc(max(var(--canvas-bottom, 45dvh), env(safe-area-inset-bottom, 0px)) + 5px); }
+  body:is(.sun-open,.inside-room) .toast { padding: 5px 12px; }
+  body:is(.sun-open,.inside-room) .toast:not(:last-child) { display: none; }
+}
+
+/* Leave the complete five-button strip and a gap before the plan entry. */
+@media (max-width:350px) and (orientation:portrait) {
+  #panel-entries [data-tab=plans] {font-size:12px;padding-inline:6px}
+  body {--edge-right:max(8px,env(safe-area-inset-right))}
+}

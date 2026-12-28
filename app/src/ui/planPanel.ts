@@ -3,12 +3,13 @@
 import type { LayoutPlan } from '../types/furniture';
 import type { EditorStore } from '../state/editorStore';
 import { planStore } from '../state/planStore';
-import { buildShareUrl, type ValidateResult, PLAN_SCHEMA } from '../data/planSchema';
+import { buildShareUrl, decodeSharePayload, type ValidateResult, PLAN_SCHEMA } from '../data/planSchema';
 import { reveal } from './focus';
 import { el, button } from './dom';
-import { toast } from './toast';
+import { clearToast, toast } from './toast';
 
 export interface PlanPanel {
+  currentPlan(): LayoutPlan;
   refresh(): void;
   prefillName(name: string): void;
 }
@@ -25,7 +26,7 @@ export function createPlanPanel(opts: {
   isShared: () => boolean;
   confirmReplacement: (action: string) => boolean;
   onAdopted?: () => void;
-  saveDraft: () => boolean;
+  saveDraft: () => Promise<boolean>;
   openPanel?: () => void;
   exportProject?: () => void;
 }): PlanPanel {
@@ -45,6 +46,26 @@ export function createPlanPanel(opts: {
     items: store.items.map(i => ({ ...i }))
   });
 
+  // Confirmations apply only to the editor state that the user saw. The
+  // lock may be queued while the user edits, changes views or loads a file.
+  function commit(action: string, update: () => void) {
+    invalidateShare();
+    const { items, dirty, originPlanId } = store;
+    const shared = opts.isShared(), input = nameInput.value, revision = localRev;
+    void planStore.write(() => {
+      if (items !== store.items || dirty !== store.dirty || originPlanId !== store.originPlanId ||
+          shared !== opts.isShared() || input !== nameInput.value || revision !== localRev) {
+        throw new Error('当前方案已变化，请确认后重试');
+      }
+      update();
+      clearToast('plan-write');
+      clearToast('plan-action');
+    }).catch(error => {
+      // A later autosave does not complete a cancelled manual action.
+      toast(action + '失败：' + error.message, 'error', 7000, planStore.warning ? 'plan-write' : 'plan-action');
+    });
+  }
+
   function savePlan(): void {
     let name = nameInput.value.trim();
     if (!name) { toast('请先填写方案名', 'error'); nameInput.focus(); return; }
@@ -60,7 +81,7 @@ export function createPlanPanel(opts: {
       if (!window.confirm(`已存在同名方案「${name}」。覆盖它？（原内容将被替换，此操作不可撤销）`)) return;
       targetId = conflict.id;
     }
-    try {
+    commit('保存', () => {
       const saved = planStore.upsert({ id: targetId, name, items: [...store.items] });
       store.markSaved(saved.id, saved.name);
       nameInput.value = saved.name;
@@ -69,9 +90,7 @@ export function createPlanPanel(opts: {
       refresh();
       reveal(saveButton);
       toast(targetId && conflict ? `方案「${name}」已更新（${saved.items.length} 件家具）` : `新方案「${name}」已保存（${saved.items.length} 件家具）`);
-    } catch (e) {
-      toast(`保存失败：${(e as Error).message}`, 'error');
-    }
+    });
   }
 
   const planList = el('div', 'plan-list');
@@ -93,25 +112,27 @@ export function createPlanPanel(opts: {
             const checked = validate({ schema: PLAN_SCHEMA, name: p.name, items: p.items });
             if (!checked.ok) { toast('加载失败：' + checked.errors[0], 'error'); return; }
             if (!opts.confirmReplacement(`加载「${p.name}」`)) return;
-            try { planStore.setCurrent(p.id); }
-            catch (error) { toast('加载失败：' + (error as Error).message, 'error'); return; }
-            store.setAll(checked.plan.items, { planName: p.name, originPlanId: p.id, resetHistory: true });
-            nameInput.value = p.name;
-            opts.onAdopted?.();
-            bumpList();
-            refresh();
-            reveal(planList.querySelector('.current button'));
-            toast(`已加载方案「${p.name}」`);
+            commit('加载', () => {
+              planStore.setCurrent(p.id);
+              store.setAll(checked.plan.items, { planName: p.name, originPlanId: p.id, resetHistory: true });
+              nameInput.value = p.name;
+              opts.onAdopted?.();
+              bumpList();
+              refresh();
+              reveal(planList.querySelector('.current button'));
+              toast(`已加载方案「${p.name}」`);
+            });
           }),
           button('删除', 'btn-ghost sm', () => {
             if (!window.confirm(`删除方案「${p.name}」？此操作不可恢复。`)) return;
-            try { planStore.remove(p.id); }
-            catch (error) { toast('删除失败：' + (error as Error).message, 'error'); return; }
-            if (store.originPlanId === p.id) store.setAll([...store.items], { originPlanId: null, resetHistory: false, markDirty: true });
-            bumpList();
-            refresh();
-            reveal(planList.querySelector('button') ?? saveButton);
-            toast(`已删除方案「${p.name}」`);
+            commit('删除', () => {
+              planStore.remove(p.id);
+              if (store.originPlanId === p.id) store.setAll([...store.items], { originPlanId: null, resetHistory: false, markDirty: true });
+              bumpList();
+              refresh();
+              reveal(planList.querySelector('button') ?? saveButton);
+              toast(`已删除方案「${p.name}」`);
+            });
           })
         ])
       ]);
@@ -140,8 +161,13 @@ export function createPlanPanel(opts: {
     const file = importInput.files?.[0];
     importInput.value = '';
     if (!file) return;
+    const previousItems = store.items;
     let parsed: unknown;
     try { parsed = JSON.parse(await file.text()); } catch { toast('导入失败：文件不是合法 JSON', 'error'); return; }
+    if (previousItems !== store.items) {
+      toast('当前方案已变化，请重新选择导入文件', 'error');
+      return;
+    }
     const result = validate(parsed);
     if (!result.ok) {
       toast(`导入失败：${result.errors.slice(0, 3).join('；')}${result.errors.length > 3 ? `（共 ${result.errors.length} 处问题）` : ''}`, 'error', 6000);
@@ -155,19 +181,82 @@ export function createPlanPanel(opts: {
     refresh();
     reveal(saveButton);
     // Persist imports immediately. A success toast must not mask a failed write.
-    if (opts.saveDraft()) toast(`已导入方案「${result.plan.name}」（${result.plan.items.length} 件家具）`);
+    if (await opts.saveDraft()) toast(`已导入方案「${result.plan.name}」（${result.plan.items.length} 件家具）`);
   });
 
-  const exportPlan = () => {
-    const plan = currentPlan();
-    const url = URL.createObjectURL(new Blob([JSON.stringify(plan, null, 2)], { type: 'application/json' }));
+  function download(text: string, name: string) {
+    const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
     const a = el('a');
     a.href = url;
-    a.download = `软装方案-${plan.name.replace(/[\\/:*?"<>|]/g, '_')}-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
+  }
+  const exportPlan = () => {
+    const plan = currentPlan();
+    download(JSON.stringify(plan, null, 2), `软装方案-${plan.name.replace(/[\\/:*?"<>|]/g, '_')}-${new Date().toISOString().slice(0, 10)}.json`);
     toast(`已导出「${plan.name}」（${plan.items.length} 件）`);
   };
+
+  const warningText = el('div');
+  const downloadOriginal = button('下载原档', 'btn-ghost sm', () => {
+    if (planStore.original === null) return;
+    download(planStore.original, '原始方案存档.json');
+  });
+  const recovery = el('div', 'plan-recovery', undefined, [warningText,
+    el('div', 'panel-row', undefined, [downloadOriginal, button('重新载入', 'btn-ghost sm', () => {
+      if (window.confirm('重新载入会丢弃当前页面未保存的修改。请先导出当前布局，确定继续？')) location.reload();
+    })])
+  ]);
+  recovery.hidden = true;
+  recovery.setAttribute('role', 'alert');
+  const copies = el('details', 'plan-copies');
+  function updateBadge() {
+    const message = planStore.warning || (copies.hidden ? '' : '有未保存的草稿副本可下载');
+    for (const entry of document.querySelectorAll<HTMLButtonElement>('button[data-tab=plans]')) {
+      entry.classList.toggle('plan-warning', !!message);
+      if (message) entry.setAttribute('aria-description', message);
+      else entry.removeAttribute('aria-description');
+    }
+  }
+  function listCopies() {
+    const rows: HTMLElement[] = [];
+    try {
+      for (const key of Object.keys(localStorage).filter(key => key.startsWith(planStore.copyPrefix))) {
+        const raw = localStorage.getItem(key);
+        if (raw === null) continue;
+        let title = '未识别的草稿';
+        try {
+          const data = JSON.parse(raw);
+          if (typeof data.name === 'string' && Array.isArray(data.items)) title = `${data.name} · ${data.items.length} 件 · ${fmtDate(data.updatedAt)}`;
+        } catch { /* Unreadable copies are still downloadable. */ }
+        rows.push(el('div', '', title, [el('div', 'panel-row', undefined, [
+          button('下载副本', 'btn-warm sm', () => download(raw, '未保存的草稿.json')),
+          button('移除副本', 'btn-ghost sm', () => {
+            if (!window.confirm('请先下载备份。确定移除这份草稿副本？')) return;
+            try {
+              if (localStorage.getItem(key) === raw) localStorage.removeItem(key);
+              listCopies();
+              reveal(copies.hidden ? nameInput : copies.querySelector('summary'));
+            } catch { toast('无法移除副本，请检查存储权限', 'error'); }
+          })
+        ])]));
+      }
+    } catch { /* The primary store reports storage errors. */ }
+    copies.hidden = !rows.length;
+    copies.replaceChildren(el('summary', '', `未保存的草稿副本（${rows.length}）`),
+      el('p', '', '下载后可用「导入 JSON」恢复布局。'), ...rows);
+    updateBadge();
+  }
+  listCopies();
+  window.addEventListener('storage', e => { if (!e.key || e.key.startsWith(planStore.copyPrefix)) listCopies(); });
+  planStore.onWarning(() => {
+    recovery.hidden = !planStore.warning;
+    warningText.textContent = planStore.warning;
+    downloadOriginal.hidden = planStore.original === null;
+    updateBadge();
+    if (planStore.warning) toast(planStore.warning, 'error', 7500, 'plan-write');
+  });
 
   const shareInput = el('input', 'input share-input');
   shareInput.readOnly = true;
@@ -200,12 +289,21 @@ export function createPlanPanel(opts: {
   });
   // 首屏：当前方案 + 命名保存 + 一键生成分享链接（导入导出收进底部备份区）
   root.append(
+    recovery, copies,
     el('div', 'plan-hero', undefined, [
       nameHeading, statusLine,
       el('div', 'panel-row', undefined, [nameInput, saveButton]),
       el('div', 'panel-row plan-share-actions', undefined, [opts.exportProject ? button('导出户型与当前方案', 'btn-share', opts.exportProject) : button('生成分享链接', 'btn-share', () => {
         if (store.items.length === 0) { toast('当前没有家具可分享', 'error'); return; }
         const url = buildShareUrl(currentPlan());
+        try {
+          const checked = validate(decodeSharePayload(url.split('#plan=')[1]));
+          if (!checked.ok) throw new Error(checked.errors[0]);
+        } catch (error) {
+          invalidateShare();
+          toast('无法分享：' + (error as Error).message, 'error');
+          return;
+        }
         shareBox.style.display = '';
         shareInput.value = url;
         shareLen.textContent = `链接长度 ${url.length} 字符，打开即为只读预览`;
@@ -220,19 +318,24 @@ export function createPlanPanel(opts: {
     ])
   );
 
+  function updateStatus() {
+    root.setAttribute('aria-busy', String(planStore.busy));
+    statusLine.textContent = `${store.items.length} 件家具${store.dirty ? ' · 有未保存修改' : ''}${planStore.busy ? ' · 正在写入…' : ''}`;
+  }
+  planStore.onPending(updateStatus);
   function refresh(): void {
     if (shareInput.value) invalidateShare();
     const shared = opts.isShared();
     nameHeading.textContent = shared ? '保存到我的方案' : '当前方案';
     saveButton.textContent = shared ? '另存方案' : '保存';
     if (document.activeElement !== nameInput) nameInput.value = shared ? store.planName.replace(/^分享·/, '') : store.planName;
-    statusLine.textContent = `${store.items.length} 件家具${store.dirty ? ' · 有未保存修改' : ''}`;
+    updateStatus();
     syncList();
   }
   refresh();
 
   return {
-    refresh,
+    currentPlan, refresh,
     prefillName: name => { invalidateShare(); nameInput.value = name; opts.openPanel?.(); nameInput.focus(); }
   };
 }

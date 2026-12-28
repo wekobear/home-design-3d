@@ -14,7 +14,7 @@ import { installLocalStorage } from './helpers';
 const backing = installLocalStorage();
 // planStore / planSchema 在模块加载时经 @profile（tsconfig 指向 profile.public.ts）
 // 绑定公开前缀，必须在 shim 之后动态导入
-const { planStore } = await import('../../src/state/planStore.ts');
+const { planStore, setPlanProject } = await import('../../src/state/planStore.ts');
 const { validatePlan, encodeSharePayload, decodeSharePayload, PLAN_SCHEMA } =
   await import('../../src/data/planSchema.ts');
 import rawCatalog from '../../src/data/catalog.json';
@@ -39,7 +39,7 @@ const mkItems = (k: number): FurnitureItem[] => Array.from({ length: k }, (_, i)
 const writeLegacy = (shape: unknown) => backing.set(LEGACY_KEY, JSON.stringify(shape));
 
 beforeEach(() => {
-  backing.clear();
+  backing.clear(); setPlanProject(null);
 });
 
 test('线上同源升级：旧已存方案/autosave/current 一次性迁移到新键，源原样保留', () => {
@@ -118,14 +118,14 @@ test('公开版已有数据时不被覆盖：仅合并缺失方案，保留公�
 
 test('无效/损坏旧数据：静默跳过不迁移，源仍原样保留', () => {
   for (const bad of ['{broken json', 'null', '"str"', '{"version":99,"plans":[]}', '{"plans":"x"}']) {
-    backing.clear();
+    backing.clear(); setPlanProject(null);
     backing.set(LEGACY_KEY, bad);
     assert.deepEqual(planStore.list(), [], `坏旧数据 "${bad}" 不应迁移`);
     assert.equal(backing.get(LEGACY_KEY), bad, '损坏的旧键也不得被改写');
   }
 
   // 部分损坏：合法条目迁移，垃圾条目跳过；幽灵 current 不迁移
-  backing.clear();
+  backing.clear(); setPlanProject(null);
   writeLegacy({
     version: 1, currentPlanId: 'pl_ghost',
     autosave: 42,

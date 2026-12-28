@@ -12,6 +12,7 @@ import { createProject, projects } from '../state/projects';
 import type { EditorStore } from '../state/editorStore';
 import type { HouseData } from '../types/house';
 import { button, el, select } from './dom';
+import { cycleFocus, reveal } from './focus';
 import { icon } from './icons';
 
 function drawing(house: HouseData) {
@@ -68,10 +69,11 @@ export function createProjectPanel(
   name: string,
   house: HouseData,
   store: EditorStore,
-  save: () => boolean
+  save: () => Promise<boolean>
 ) {
   const dialog = el('dialog', 'project-dialog');
   dialog.setAttribute('aria-label', '设计项目');
+  dialog.addEventListener('keydown', event => cycleFocus(event, dialog));
   document.body.append(dialog);
   const errors = el('p', 'design-error');
   errors.setAttribute('role', 'alert');
@@ -81,16 +83,17 @@ export function createProjectPanel(
   close.append(icon('close'));
   close.setAttribute('aria-label', '关闭项目窗口');
   dialog.append(el('div', 'stage-row', undefined, [heading, close]), content, errors);
-  function run(fn: () => void) {
+  async function run(fn: () => void | Promise<void>) {
     errors.textContent = '';
     try {
-      fn();
+      await fn();
     } catch (e) {
       errors.textContent = (e as Error).message;
     }
   }
-  function openProject(target: string | null | DesignProject) {
-    if (store.dirty && !save()) throw new Error('请先导出备份，当前草稿无法写入浏览器');
+  async function openProject(target: string | null | DesignProject) {
+    const items = store.items;
+    if (store.dirty && (!await save() || items !== store.items)) throw new Error('请先导出备份，当前草稿无法写入浏览器');
     const key = typeof target === 'object' && target ? createProject(target) : target;
     const url = new URL(location.pathname, location.href);
     if (key) url.searchParams.set('project', key);
@@ -241,6 +244,7 @@ export function createProjectPanel(
     );
     split();
     dialog.scrollTop = 0;
+    reveal(title);
   }
   function metrics(h: HouseData) {
     return h.rooms.length + ' 个空间 · ' + h.rooms.reduce((s, r) => s + area(r.boundary), 0).toFixed(1) + ' ㎡';
@@ -278,6 +282,7 @@ export function createProjectPanel(
     );
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
+    reveal(close);
   }
   const entry = button('', 'project-entry', show);
   entry.title = '新建、切换或导入设计项目';

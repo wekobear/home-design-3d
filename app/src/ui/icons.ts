@@ -1,5 +1,7 @@
 // Shared 24 px line icons for the viewer controls and room picker.
 const paths = {
+  sun: 'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0Z',
+  back: 'M9 5l-7 7 7 7M3 12h12c4 0 6 2 6 6',
   pan: 'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',
   cabinet: 'M4 3h16v17H4ZM4 11h16M12 11v9M10 7h4M9 14v2m6-2v2M6 20v1m12-1v1',
   home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',

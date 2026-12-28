@@ -8,7 +8,7 @@ export type HomeLighting = 'tour' | 'smart' | 'staging' | 'blueprint' | null;
 const originalPools = [
   { room: 'living', x: 3.65, z: -2.7, radius: 2.15, power: 1.57 },
   { room: 'living', x: -.6, z: -2.7, radius: 1.72, power: .96 },
-  { room: 'master_bedroom', x: 1.55, z: -7.56, radius: .96, power: .72 },
+  { room: 'master_bedroom', x: 1.114, z: -7.56, radius: .96, power: .72 },
   { room: 'master_bedroom', x: 3.65, z: -7.56, radius: .96, power: .72 },
 ];
 

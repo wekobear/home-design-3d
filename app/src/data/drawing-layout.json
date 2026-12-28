@@ -1,0 +1,16 @@
+[
+  {"id":"f_rug_1","assetId":"rug_rect","roomId":"living","x":1.926,"z":-2.133,"rotY":0,"w":3.317,"d":2.403,"h":0.012},
+  {"id":"f_tv_1","assetId":"tv_cabinet","roomId":"living","x":1.731,"z":-4.255,"rotY":0,"w":3.198,"d":0.354,"h":0.45},
+  {"id":"f_sofa_1","assetId":"sofa_long","roomId":"living","x":3.546,"z":-2.182,"rotY":270,"w":2.217,"d":0.912,"h":0.82},
+  {"id":"f_perch","assetId":"coffee_table","roomId":"living","x":2.964,"z":-2.758,"rotY":0,"w":0.582,"d":0.384,"h":0.699},
+  {"id":"f_lounge_1","assetId":"lounge_chair","roomId":"living","x":0.35,"z":-1.584,"rotY":125,"w":0.78,"d":0.88,"h":0.75},
+  {"id":"f_plant_1","assetId":"plant","roomId":"living","x":4.5,"z":-1.18,"rotY":0,"w":0.45,"d":0.45,"h":1.15},
+  {"id":"f_bed_1","assetId":"bed_double","roomId":"master_bedroom","x":2.355,"z":-6.918,"rotY":0,"w":1.8,"d":2,"h":0.55},
+  {"id":"f_side_1","assetId":"side_table","roomId":"master_bedroom","x":1.114,"z":-7.719,"rotY":0,"w":0.615,"d":0.406,"h":0.5},
+  {"id":"f_side_2","assetId":"side_table","roomId":"master_bedroom","x":3.645,"z":-7.719,"rotY":0,"w":0.714,"d":0.406,"h":0.5},
+  {"id":"f_bed_2","assetId":"bed_double","roomId":"bedroom_b","x":-5.667,"z":-4.7,"rotY":0,"w":1.494,"d":2.44,"h":0.58},
+  {"id":"f_stool_1","assetId":"chair","roomId":"balcony_living","x":-3.19,"z":-1.48,"rotY":0,"w":0.395,"d":0.395,"h":0.66},
+  {"id":"f_stool_2","assetId":"chair","roomId":"balcony_living","x":-2.744,"z":-1.48,"rotY":0,"w":0.395,"d":0.395,"h":0.66},
+  {"id":"f_chair_3","assetId":"chair","roomId":"study","x":4.08,"z":0.23,"rotY":90,"w":0.55,"d":0.6,"h":0.88},
+  {"id":"f_chair_4","assetId":"chair","roomId":"study","x":4.08,"z":1.44,"rotY":90,"w":0.55,"d":0.6,"h":0.88}
+]

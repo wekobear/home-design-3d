@@ -57,8 +57,10 @@ test('houseWalls 与渲染墙组的地面实体完全等面积（含门洞、窗
   assert.ok(Math.abs(totalArea(houseWalls(house)) - totalArea(uiWalls)) < 1e-6);
 });
 
-test('默认布局：地毯静默，床与两柜 5cm 间隙不报，仅沙发与绿植重叠 17.5cm', () => {
-  const issues = inspectLayout(base, house);
+test('示范方案无占地冲突，原沙发位置的 17.5cm 重叠仍会报告', () => {
+  assert.deepEqual(inspectLayout(base,house),[]);
+  const old = base.map(i => i.id==='f_sofa_1' ? {...i,z:-1.75} : i);
+  const issues = inspectLayout(old, house);
   assert.equal(issues.length, 1);
   assert.deepEqual(issues[0].ids, ['f_sofa_1', 'f_plant_1']);
   assert.equal(issues[0].kind, 'overlap');

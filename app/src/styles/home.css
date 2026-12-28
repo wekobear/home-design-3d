@@ -22,7 +22,6 @@ body.home-overview {
 
 .home-overview #room-nav .nav-chip { border-radius: 18px; color: #e3e8fb; }
 .home-overview #room-nav .nav-chip.active { background: #f7f8ff; color: #1a1e2d; }
-.home-overview #room-nav.more-left .nav-chip:first-child { box-shadow: -12px 0 0 0 #3b466b; }
 
 .home-overview .room-label { background: #171e36d9; }
 

@@ -46,6 +46,8 @@ export function createViewTools(actions: {
   caption(walls, '墙体');
   caption(fittings, '柜体');
   caption(button('btn-fit'), '复位');
+  caption(button('btn-zoom-in'), '放大');
+  caption(button('btn-zoom-out'), '缩小');
   caption(focus, '净览');
   fittings.onclick = () => {
     const visible = fittings.getAttribute('aria-pressed') !== 'true';
@@ -64,7 +66,10 @@ export function createViewTools(actions: {
     if (!active) caption(focus, '净览');
   };
   window.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) focus.click();
+    if (event.key === 'Escape' && document.body.classList.contains('focus-mode')) {
+      event.preventDefault();
+      focus.click();
+    }
   });
   return (mode: ViewMode) => {
     for (const node of modes) node.setAttribute('aria-pressed', String(node.dataset.mode === mode));

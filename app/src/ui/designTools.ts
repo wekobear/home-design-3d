@@ -8,6 +8,7 @@ import { inspectLayout, suggestLayout, type LayoutIssue } from '../scene/layoutC
 import { cm, type wallFootprints } from '../scene/furnitureStaging';
 import { button, el, select } from './dom';
 import { icon } from './icons';
+import { reveal } from './focus';
 import { toast } from './toast';
 import './designTools.css';
 
@@ -78,8 +79,8 @@ export function createDesignTools(opts: DesignOptions) {
   alert.type = 'button';
   alert.onclick = () => switchTool('check');
   tools.append(alert);
-  function refresh() {
-    issues = inspectLayout(store.items, house);
+  function refresh(items = store.items) {
+    issues = inspectLayout(items, house);
     checkLabel.hidden = !issues.length;
     checkLabel.textContent = String(issues.length);
     const related = issues.filter((i) => i.ids.includes(store.selectedId ?? ''));
@@ -211,6 +212,7 @@ export function createDesignTools(opts: DesignOptions) {
       measure.clear();
       preview(null);
     } else if (mode && mode !== 'check') store.select(null);
+    const restore = !mode && box.contains(document.activeElement) ? buttons[modes.findIndex(([id]) => id === active)] : null;
     active = mode;
     buttons.forEach((b, i) => b.setAttribute('aria-pressed', String(mode === modes[i][0])));
     tools.classList.toggle('is-active', !!mode);
@@ -218,7 +220,7 @@ export function createDesignTools(opts: DesignOptions) {
     actions.replaceChildren();
     box.replaceChildren(el('div', 'stage-row', undefined, [note, finish]));
     refresh();
-    if (!mode) return;
+    if (!mode) { reveal(restore); return; }
     tools.closest('.drawer-body')?.scrollTo(0, 0);
     if (mode === 'measure') {
       note.textContent = '自由测量';

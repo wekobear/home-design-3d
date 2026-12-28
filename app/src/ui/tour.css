@@ -1,0 +1,380 @@
+body #btn-cad[hidden], .tour-dock[hidden], .walk-pad[hidden], .sun-panel[hidden],
+.plan-board[hidden], .sheet-tabs[hidden], .tour-dock [hidden], .sun-panel [hidden],
+body.focus-mode :is(.tour-dock,.sun-panel,.sheet-caption,.sheet-tabs,.walk-pad,.sheet-north) {display:none}
+body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:13px}
+body[data-workspace=tour]:not(.drawer-open) .hud-controls { flex-direction:row-reverse }
+body[data-workspace=tour] #btn-cad {font-variant-numeric:tabular-nums;letter-spacing:.035em}
+body.view-paper #canvas-container,body.inside-room #canvas-container {mask-image:none!important}
+body.view-paper #canvas-container::after,
+body.inside-room :is(.room-label,.touch-gestures,.plan-annotation,#btn-toggle-labels,#btn-toggle-walls,#btn-zoom-in,#btn-zoom-out),
+body.view-paper :is(#btn-fittings,#btn-toggle-labels) {display:none!important}
+body.inside-room #canvas-container canvas {filter:none}
+body.inside-room:not(.focus-mode) #canvas-container {border-radius:20px}
+body.inside-room:not(.focus-mode) #canvas-container {overflow:hidden}
+/* The previous WebGL surface may still be taller than a just-rotated sheet.
+   Only its SVG viewBox should pan when Tab focuses an off-screen polygon. */
+body.view-paper #canvas-container {overflow:clip}
+.plan-board {position:absolute;inset:0;z-index:7;container-type:size;background:#f7f4ef;color:#494435;
+  border-radius:20px;overflow:clip;isolation:isolate;user-select:none;-webkit-user-select:none}
+.plan-board[data-paper=cad] {background-color:#eef4fa;color:#233955;
+  background-image:radial-gradient(#22436c24 .68px,transparent .9px);background-size:15px 15px}
+.plan-board.original-sheet {background:white}
+.plan-board>svg {position:absolute;width:100%;height:100%;inset:0;cursor:grab;touch-action:none;overflow:clip}
+.plan-board>svg:active {cursor:grabbing}
+.plan-board [data-space] {cursor:pointer;outline:none}
+.plan-board [data-space] polygon {fill:transparent;stroke:none;stroke-width:1.8;vector-effect:non-scaling-stroke;transition:fill .16s}
+.plan-board [data-space] text {font-weight:600;fill:#423c34;stroke:#fffdf6ee;stroke-linejoin:round;
+  paint-order:stroke fill;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.plan-board [data-space].chosen polygon {stroke:#477493;fill:#4e8fd012}
+.plan-board [data-space]:focus polygon {fill:#74aef039;stroke:#325c90;stroke-width:3}
+@media (hover:hover){.plan-board [data-space].pointed polygon {fill:#74aef034;stroke:#4b719b}}
+.sheet-caption,.sheet-north {position:absolute;pointer-events:none;font-size:12px}
+.sheet-caption {display:grid;gap:5px;top:26px;left:28px}
+.sheet-caption strong {font-size:15px;letter-spacing:.05em}
+.sheet-caption span {opacity:.7}
+.sheet-north {display:grid;justify-items:center;gap:4px;right:28px;top:22px;font-size:11px;font-weight:650}
+.sheet-north::after {content:'';transform:rotate(var(--bearing,0deg));width:15px;height:23px;background:linear-gradient(90deg,currentColor 50%,#8493a4 50%);clip-path:polygon(50% 0,100% 100%,50% 79%,0 100%)}
+.sheet-tabs {position:absolute;bottom:16px;left:20px;display:flex;background:#fffefaf5;border:1px solid #22335525;box-shadow:0 2px 8px #25436812;padding:3px;border-radius:22px}
+.sheet-tabs button {padding:0 14px;min-height:44px;font-size:13px;border-radius:20px}
+.sheet-tabs [aria-pressed=true] {background:#223858;color:white}
+.tour-dock {position:absolute;top:18px;left:20px;display:flex;z-index:7;align-items:center;gap:8px;pointer-events:none}
+.tour-dock button,.walk-help,.sun-panel {backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+  box-shadow:0 6px 22px #0001;border:1px solid #dfe7ff26;background:#10192cde;color:#f7f9ff}
+.tour-dock button,.walk-help {display:flex;align-items:center;gap:7px;border-radius:24px;padding:0 15px;font-weight:540;font-size:13px;min-height:44px}
+.tour-dock button {pointer-events:auto}
+.tour-dock button:first-child {background:#f4f7ff;color:#1d273e}
+.tour-dock button:active {box-shadow:inset 0 2px 6px #0005;filter:brightness(.93)}
+.tour-dock .sun-button svg {color:#ffd28b}
+.tour-dock .sun-button[aria-pressed=true] {background:#ffdfac;color:#4b3015;border-color:#fff3cd66}
+.tour-dock .sun-button[aria-pressed=true] svg {color:inherit}
+.walk-help {font-size:12px;font-weight:400;background:#0a102d92}
+.sun-panel {position:absolute;left:var(--gutter);top:160px;z-index:11;display:grid;gap:10px;
+  width:278px;max-height:calc(100dvh - 270px);grid-template-rows:auto minmax(0,1fr);overflow:hidden;
+  padding:12px 18px 16px;border-radius:22px;font-size:13px;font-variant-numeric:tabular-nums;scrollbar-width:thin}
+.sun-head,.sun-day,.sun-ticks,.sun-range {display:flex;align-items:center;gap:6px}
+.sun-head {justify-content:space-between;font-size:16px}
+.sun-head button {display:grid;place-content:center;width:44px;height:44px;margin-right:-8px}
+.sun-head > button {display:flex;align-items:center;gap:4px;width:66px;font-size:13px}
+.sun-head > button .symbol {width:16px}
+.sun-day,.sun-ticks {justify-content:space-between}
+.sun-day button,.sun-ticks button,.sun-reset {font-size:13px;flex:1;border-radius:11px;min-height:44px;background:#ffffff0d}
+.sun-day [aria-pressed=true] {background:#faf1dd;color:#362b24}
+.sun-range {display:grid;grid-template-columns:44px 1fr 56px;min-height:34px}
+.sun-range input {height:44px;width:100%;min-width:0;accent-color:#ffce8a;cursor:pointer}
+.sun-range output {text-align:right;font-size:12px;color:#ffe2b9}
+.sun-range.hour {grid-template-columns:1fr auto;gap:0}
+.sun-range.hour input {grid-column:1/-1;grid-row:2;height:46px;appearance:none;background:transparent}
+.sun-range.hour input::-webkit-slider-runnable-track {height:8px;border-radius:5px;background:linear-gradient(to right,#454b88,#eca36e 29%,#fff4d6 50%,#eca36e 72%,#424978)}
+.sun-range.hour input::-webkit-slider-thumb {margin-top:-4px}
+.sun-range.hour output {font-size:23px;font-weight:550}
+.sun-ticks button {font-size:12px;background:transparent;color:#cbd6ef}
+.sun-ticks [aria-pressed=true] {color:#ffe1ac;background:#ffda921c}
+.sun-facts {padding-bottom:11px;border-bottom:1px solid #ffffff20;font-size:12px;color:#cbd6ef}
+.sun-panel summary {cursor:pointer;padding-block:12px;min-height:44px}
+.sun-panel details .sun-range {margin-block:3px}
+.sun-panel :focus-visible,.tour-dock :focus-visible,.plan-board button:focus-visible {outline-offset:-3px}
+.sun-panel p,.sun-panel summary,.sun-reset {font-size:12px;color:#c0cde8;line-height:1.55}
+.sun-panel button:hover {box-shadow:inset 0 0 0 1px #ffffff60}
+.walk-pad {display:grid;place-items:center;position:absolute;bottom:18px;left:18px;z-index:7;
+  width:88px;height:88px;border-radius:50%;background:#0c152c65;border:1px solid #fff7;touch-action:none;user-select:none}
+.walk-pad .symbol {width:82%;height:82%;opacity:.6;stroke-width:.65}
+.walk-stick {position:absolute;width:34px;height:34px;background:#fffe;border:1px solid #0002;border-radius:50%;box-shadow:0 4px 12px #18203947}
+@media (min-width:701px) and (pointer:fine) and (min-height:531px){
+  body:is(.view-paper,.inside-room):not(.focus-mode) #canvas-container {inset:94px 96px 116px var(--gutter)}
+  body.sun-open:not(.focus-mode) #canvas-container {left:calc(var(--gutter) + 288px)}
+  body.sun-open .sun-panel {top:100px;max-height:calc(100dvh - 219px)}
+  body.sun-open .walk-help {display:none}
+  body:has([data-tab=archive]):not(.drawer-open) .hud-controls {right:calc(var(--gutter) + 268px)}
+  body:has([data-tab=archive]) .hud-title {font-size:16px}
+}
+@media (max-width:1510px) and (pointer:fine) and (min-height:531px){
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:9px}
+  body[data-workspace=tour] .hud-controls .symbol {display:none}
+}
+@media (min-width:701px) and (max-width:1770px) and (pointer:fine) and (min-height:531px){
+  body:has([data-tab=archive]) .hud {min-height:110px;align-items:flex-start}
+  body:has([data-tab=archive]) .hud .workspace-switch {position:absolute;inset:auto 0 0;margin:auto;width:max-content;transform:none}
+  body:has([data-tab=archive]):not(.focus-mode) #canvas-container {top:138px}
+  body:has([data-tab=archive]) .sun-panel {top:140px;max-height:calc(100dvh - 253px)}
+}
+@media (min-width:701px) and (max-width:1100px) and (pointer:fine) and (min-height:531px){
+  body:is(.view-paper,.inside-room):not(.focus-mode) #canvas-container {top:138px}
+  body.sun-open .sun-panel {top:140px;max-height:calc(100dvh - 253px)}
+  .walk-help {display:none}
+}
+@media (max-width:700px),(pointer:coarse), (max-height:530px) and (orientation:landscape){
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:8px}
+  body[data-workspace=tour] .hud-controls .symbol,.walk-help {display:none}
+  body[data-workspace=tour] .identity .mark {display:none}
+  .tour-dock {top:6px;left:10px;gap:6px}
+  .tour-dock button {font-size:12px;padding:0 12px}
+  .sheet-caption {top:14px;left:14px;font-size:11px;gap:2px}
+  .sheet-caption strong {font-size:13px}
+  .sheet-north {right:16px;top:12px}
+  .sheet-tabs {left:50%;transform:translateX(-50%);bottom:8px;white-space:nowrap}
+  .sheet-tabs button {font-size:12px;padding:0 11px}
+  .plan-board,body.inside-room:not(.focus-mode) #canvas-container {border-radius:14px}
+  body.sun-open .sun-panel {inset:auto var(--edge-right) calc(var(--dock-bottom) + var(--share-gap,0px)) var(--edge-left);width:auto;max-height:44dvh;
+    gap:5px;padding:10px 16px;border-radius:20px;background:#10192cfa}
+  body.sun-open:has(> #share-banner.show) {--share-gap:60px}
+  body.sun-open > #share-banner.show {bottom:var(--dock-bottom);transform:none;display:flex}
+  body.sun-open :is(#panel-entries,.tools,#room-nav,.touch-gestures,.walk-pad) {visibility:hidden}
+  .sun-day button {min-width:44px;font-size:12px}
+  .sun-panel .sun-range {min-height:28px}
+  .sun-panel .sun-range.hour output {font-size:18px}
+  .sun-facts {padding-bottom:4px}
+  .sun-head {font-size:14px}
+}
+@media (orientation:landscape) and (max-height:530px){
+  .sheet-caption,.sheet-north {display:none}
+  .sheet-tabs {left:6px;bottom:6px;transform:none;flex-direction:column}
+  body.sun-open .sun-panel {inset:max(62px,calc(env(safe-area-inset-top) + 58px)) var(--edge-right,10px) calc(var(--dock-bottom,6px) + var(--share-gap,0px)) auto;width:260px;max-height:none}
+  .sun-panel .sun-facts {padding-bottom:2px}
+  body.sun-open > #share-banner.show {width:260px;padding:3px 5px 3px 10px}
+  body.sun-open > #share-banner.show #share-banner-text {font-size:12px}
+  body.inside-room .walk-pad {left:168px;width:68px;height:68px;bottom:8px}
+  body.inside-room:not(.focus-mode) .tools {bottom:calc(var(--dock-bottom) + 61px);background:#111b30d9}
+  body.inside-room:not(.focus-mode) #btn-focus {justify-items:center;gap:2px}
+  body.inside-room #btn-focus .tool-name {font-size:11px}
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:4px}
+}
+@media (orientation:landscape) and (max-height:270px) {
+  /* The share strip takes another row. Leave at least one complete range
+     input and its focus outline in the scrollable part of the panel. */
+  body.sun-open:has(> #share-banner.show) .sun-panel {padding-block:3px;gap:2px}
+}
+.floor-samples {display:flex;gap:4px}
+.floor-samples button {font-size:12px;flex:1;min-height:46px;border-radius:9px;border:1px solid #ffffff1f;white-space:nowrap}
+.floor-samples [aria-pressed=true] {border-color:#ffd797;background:#ffffff0f}
+.floor-samples button::before {content:"";display:block;width:24px;height:10px;border-radius:3px;margin:0 auto 4px;background:linear-gradient(120deg,#ffffff44 45%,transparent 45% 55%,#ffffff44 55%)}
+.floor-samples [data-sample=oak]::before {background:#ddba8f}
+.floor-samples [data-sample=walnut]::before {background:#85583b}
+.floor-samples [data-sample=tile]::before {background:#c6c7c2}
+.room-locator:not([hidden]) {display:grid;justify-items:center;gap:6px;position:absolute;z-index:7;right:18px;bottom:18px;padding:10px;
+  width:124px;background:#111b30c9;border:1px solid #fff4;border-radius:16px;backdrop-filter:blur(14px);font-size:12px}
+.room-locator svg {width:100%;height:84px;touch-action:none}
+.room-locator polygon {fill:#e4ecff55;stroke:#fff9;stroke-width:1;vector-effect:non-scaling-stroke;cursor:pointer}
+.room-locator polygon.here {fill:#ffdb99}
+@media (hover:hover){.room-locator polygon.pointed:not(.here) {fill:#b7e3fc}}
+.room-locator path {fill:#2b65a5;stroke:#fff;stroke-width:.17;pointer-events:none}
+#btn-spin[aria-pressed=true] {background:#f4f7ff;color:#17213d}
+body.focus-mode .room-locator,body.sun-open .room-locator {display:none}
+@media (max-width:700px),(pointer:coarse), (max-height:530px) and (orientation:landscape) {
+  .room-locator:not([hidden]) {width:95px;right:10px;bottom:10px;padding:7px;gap:2px;font-size:11px}
+  .room-locator svg {height:62px}
+  .tour-dock {gap:5px}
+  .tour-dock button {padding-inline:10px;white-space:nowrap}
+  body.sun-open.inside-room .tour-dock {top:4px;max-width:calc(100% - 20px);flex-wrap:wrap}
+}
+@media (max-width:359px),(max-height:530px) {
+  .tour-dock button {padding-inline:8px;gap:4px}
+  .tour-dock .symbol {width:15px}
+}
+@media (max-height:530px) {
+  .room-locator:not([hidden]) {width:78px;bottom:6px}
+  .room-locator svg {height:48px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .inside-room #canvas-container canvas,.plan-board>svg>g:first-child {animation:reveal-view .25s ease-out}
+  .sun-panel {animation:reveal-view .18s ease-out}
+  @keyframes reveal-view {from {opacity:.56} to {opacity:1}}
+}
+body #btn-white[hidden],.plan-board.original-sheet .drawing-layout,body.focus-mode .drawing-layout,body.white-model #btn-sun {display:none}
+.drawing-layout {position:absolute;right:18px;bottom:16px;border-radius:24px;background:#223858;color:white;
+  padding-inline:16px;box-shadow:0 2px 8px #25436812;font-size:13px;min-height:44px}
+.drawing-layout[aria-pressed=true] {background:#926042}
+.light-options,.materials {display:grid;gap:10px;min-width:0;align-content:start;grid-auto-rows:max-content;
+  overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scroll-padding-block:2px}
+.light-tabs {display:flex;align-items:center;gap:6px}
+.light-tabs button {margin:0;width:62px;border-radius:12px;height:44px;font-size:14px;color:#cbd6ef}
+.light-tabs button[aria-pressed=true] {background:#ffffff1c;color:white;font-weight:650}
+.floor-samples button[data-finish]::before {background:var(--chip)}
+@media (max-width:700px),(pointer:coarse), (max-height:530px) and (orientation:landscape) {
+  .light-options,.materials {gap:6px}
+  .sheet-tabs:not([hidden]) ~ .drawing-layout {bottom:64px}
+  .drawing-layout {right:12px;bottom:10px;font-size:12px}
+}
+@media (orientation:landscape) and (max-height:530px){
+  .sheet-tabs:not([hidden]) ~ .drawing-layout {bottom:6px}
+}
+
+@media (min-width:701px) and (max-width:1199px) and (pointer:fine) and (min-height:531px) {
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:5px}
+  body:has([data-tab=archive]):not(.drawer-open) .hud-controls {right:calc(var(--gutter) + 243px)}
+  body:has([data-tab=archive]):not(.drawer-open) .identity {max-width:170px}
+}
+@media (max-width:370px) {
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {padding-inline:5px}
+  body[data-workspace=tour] .hud-title {font-size:13px}
+}
+@media (max-width:640px) and (max-height:530px) and (orientation:landscape) {
+  body[data-workspace=tour]:not(.drawer-open) .hud-controls button {font-size:11px;padding-inline:3px}
+  body[data-workspace=tour] .workspace-switch button {padding:0 2px;font-size:11px}
+  body[data-workspace=tour] #panel-entries button {font-size:11px;padding-inline:5px}
+  body[data-workspace=tour] #panel-entries .symbol {display:none}
+}
+@media (min-width:1001px) and (max-width:1199px) and (pointer:fine) and (min-height:531px) {
+  body:has([data-tab=archive]):not(.drawer-open) .hud-controls {right:calc(var(--gutter) + 268px)}
+  body[data-workspace=tour]:not(.drawer-open) .workspace-switch button {padding-inline:10px}
+}
+@media (max-width:569px) and (max-height:530px) and (orientation:landscape) {
+  body[data-workspace=tour] .hud .workspace-switch {gap:2px}
+  body[data-workspace=tour]:not(.drawer-open) .workspace-switch button {font-size:10px;padding-inline:1px}
+}
+
+body.home-overview .room-label.active {color:#142746;background:#fff3d9}
+body:is(.white-model,.view-paper) #btn-sun {display:none}
+@media (max-width:420px){
+  .hud-title {letter-spacing:0}
+}
+
+
+/* Reserve a row for the picker on compact sheets. On larger, nearly square
+   sheets the desktop picker would cover the top chain of dimensions too.
+   Keep the side toolbar layout when a header would take over 20% of the sheet. */
+@container ((max-height:490px) and (max-aspect-ratio:17/10)) or
+           ((min-width:540px) and (max-width:1100px) and (min-height:270px) and (max-aspect-ratio:12/5)) {
+  .plan-board > svg {top:54px;height:calc(100% - 54px)}
+  .plan-board .sheet-caption {top:10px;left:12px}
+  .plan-board > select.room-picker {top:5px}
+  .plan-board .sheet-north {top:7px;right:14px}
+  .plan-board #btn-drawing {top:5px;right:50px;bottom:auto}
+  .plan-board > svg:has(~ .sheet-tabs:not([hidden])) {height:calc(100% - 112px)}
+}
+@media (max-height:700px) and (orientation:portrait) {
+  body:not(.inside-room) .tour-dock {right:10px;justify-content:space-between;top:2px}
+  body.sun-open:has(> #share-banner.show) .sun-panel {max-height:36dvh}
+}
+@media (max-width:700px), (pointer:coarse) {
+  body.view-paper:not(.focus-mode) .tools :is(#btn-zoom-in,#btn-zoom-out) {display:grid}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  body.view-paper:not(.focus-mode,.drawer-open) .tools {
+    display:grid;grid-template-columns:repeat(2,44px);bottom:calc(var(--dock-bottom) + 61px);
+  }
+  body.view-paper:not(.focus-mode) .tools :is(#btn-zoom-in,#btn-zoom-out) {display:grid}
+  body.view-paper:not(.focus-mode) .tools button {justify-items:center;gap:1px}
+  body.view-paper .tools .tool-name {font-size:11px}
+}
+@media (max-width:420px) and (orientation:portrait) {
+  body:has([data-tab=archive]) .hud-title {font-size:13px;white-space:normal;line-height:1.2;word-break:keep-all}
+  body:has([data-tab=archive]):not(.drawer-open) .hud-controls button {padding-inline:5px}
+  body:has([data-tab=archive]) #panel-entries button {padding-inline:5px}
+}
+
+.room-picker {
+  min-width:44px; height:44px; font:inherit; font-size:13px; color:inherit;
+  padding-inline:8px; border:1px solid #91a1be70; border-radius:14px; cursor:pointer;
+}
+.room-picker:focus-visible {outline:2px solid #6f9ddf;outline-offset:-2px}
+.plan-board > .room-picker {position:absolute;top:22px;left:168px;width:76px;background:#fff;color:#223858;color-scheme:light}
+.room-locator > .room-picker {width:100%;min-width:0;padding-inline:3px;background:#172442;color:white;color-scheme:dark}
+.room-locator:not([hidden]) {grid-template-columns:minmax(0,1fr)}
+body.focus-mode .room-picker {display:none}
+.plan-board[data-paper=cad] > svg > g:first-child text {
+  font-family:Arial,sans-serif; font-weight:500;
+  stroke:#eef4fa; stroke-width:2px; vector-effect:non-scaling-stroke; paint-order:stroke;
+}
+@media (max-width:700px),(pointer:coarse), (max-height:530px) and (orientation:landscape) {
+  .plan-board > .room-picker {top:5px;left:124px;width:70px}
+  .room-locator > .room-picker {font-size:12px}
+  body:not(.sun-open,.inside-room) #toasts:has([data-category=station]) {
+    bottom:calc(var(--canvas-bottom) + 62px);
+  }
+  .toast[data-category=station] {padding:5px 10px}
+  /* On short sheets the layout button moves above the drawing. */
+  @media (max-height:700px) and (orientation:portrait) {
+    body:not(.sun-open,.inside-room) #toasts:has([data-category=station]) {
+      bottom:calc(var(--canvas-bottom) + 6px);
+    }
+  }
+}
+@media (max-height:530px) and (orientation:landscape) {
+  .plan-board > .room-picker {top:6px;left:8px}
+  .room-locator:not([hidden]) {width:98px}
+  body.view-paper #toasts:has([data-category=station]) {
+    top:calc(var(--canvas-top) + 8px);bottom:auto;
+  }
+  body:not(.sun-open) #toasts:has([data-category=station]) {
+    left:calc((100% - var(--canvas-right) + env(safe-area-inset-left)) / 2);
+    max-width:calc(100% - var(--canvas-right) - env(safe-area-inset-left) - 220px);
+  }
+}
+/* When the side tools fill the left edge, put the picker above the
+   drawing action on the opposite side. */
+@container (max-height:158px) and (min-width:470px) {
+  .plan-board > .room-picker {left:auto;right:12px;top:5px}
+}
+@container (max-width:355px) {
+  .plan-board .sheet-caption span {font-size:10px}
+  .plan-board > .room-picker {left:114px;width:56px;padding-inline:3px}
+  .plan-board #btn-drawing {padding-inline:9px;right:35px}
+  .plan-board .sheet-north {right:8px}
+}
+
+/* The share strip and the panels change the usable stage independently of
+   the screen size. Reserve distinct lanes within that measured rectangle. */
+@media (max-width:700px),(pointer:coarse),(max-height:530px) and (orientation:landscape) {
+  #canvas-container {container-type:size}
+  @container (max-height:108px) {
+    .touch-gestures:not([hidden]) {justify-content:flex-end;bottom:50%;transform:translateY(50%)}
+  }
+  @container (max-height:186px) {
+    .room-locator:not([hidden]) {grid-template-columns:52px 78px;gap:5px;width:auto;padding:4px;bottom:5px}
+    .room-locator svg {height:46px}
+    body.inside-room .walk-pad {
+      width:clamp(48px,100cqh - 60px,64px);aspect-ratio:1;height:auto;bottom:6px
+    }
+  }
+}
+@media (orientation:portrait) and (max-width:700px) {
+  @container (max-height:270px) {
+    .plan-board > svg {top:54px;height:calc(100% - 54px)}
+    .plan-board .sheet-caption {top:8px;left:10px}
+    .plan-board .sheet-north {top:6px;right:8px}
+    .plan-board #btn-drawing {top:5px;bottom:auto;right:36px}
+  }
+  @container (max-height:165px) {
+    .plan-board > svg {top:0;height:100%}
+    .plan-board .sheet-caption strong {font-size:11px;letter-spacing:0}
+    .plan-board .sheet-caption span {display:none}
+    .plan-board > .room-picker {left:9px;top:auto;bottom:8px;width:66px}
+    .plan-board #btn-drawing {top:auto;bottom:8px;right:8px;padding-inline:5px;width:66px;white-space:normal;line-height:1.3}
+  }
+}
+@media (orientation:landscape) and (max-height:530px) {
+  @container (max-width:394px) and (min-height:187px) {
+    body.inside-room .walk-pad {left:14px;bottom:66px;width:60px;height:60px}
+  }
+  @container (max-width:394px) and (max-height:186px) {
+    body.inside-room .walk-pad {left:148px;bottom:6px;width:48px;height:48px}
+    .room-locator:not([hidden]) {grid-template-columns:44px 51px;gap:1px;padding:1px;right:2px;bottom:6px}
+    .room-locator > .room-picker {appearance:none;text-align:center;padding:0;font-size:11px}
+  }
+  @media (max-width:582px) {
+    body.inside-room:has(> #share-banner.show):not(.focus-mode) .tools {left:max(6px,env(safe-area-inset-left));padding:2px}
+  }
+  @container (max-width:530px) {
+    body:has(> #share-banner.show) .plan-board > svg {left:112px;top:0;width:calc(100% - 112px);height:100%}
+    .plan-board > .room-picker {left:12px;top:6px;width:78px}
+  }
+  @container (max-height:158px) and (max-width:530px) {
+    .plan-board > .room-picker {left:auto;right:8px;top:5px;width:62px}
+    body:has(> #share-banner.show) .plan-board > svg {width:calc(100% - 188px)}
+  }
+}
+
+/* When the share summary also occupies the right edge, put the picker
+   beside Fit, leaving the other three actions on the row below. */
+@media (orientation:landscape) and (max-height:285px) and (max-width:557px) {
+  body.view-paper:has(> #share-banner.show):not(.focus-mode,.drawer-open) {
+    .tools {
+      left:max(4px,env(safe-area-inset-left));grid-template-columns:repeat(3,44px);
+      padding:0;border:0;pointer-events:none;background:none;box-shadow:none;backdrop-filter:none
+    }
+    .tools button {pointer-events:auto;background:#17243bf2;color:#f7f9ff}
+    #btn-zoom-in {grid-column:1}
+    .plan-board > .room-picker {inset:auto auto 51px 52px;width:83px}
+    .plan-board > svg {left:140px;width:calc(100% - 140px)}
+  }
+}

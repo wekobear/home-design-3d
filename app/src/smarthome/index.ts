@@ -16,7 +16,13 @@ export function mountSmartHomeModule(ctx: Context, close: () => void) {
     layer?.illuminate(adapter.state);
     ctx.requestRender();
   });
-  const drawer = smartHomeDrawer(adapter, view, close);
+  const drawer = smartHomeDrawer(adapter, view, close, () => {
+    // Keep the pins in sync with the selected pane even if the next animation
+    // frame is delayed. Reuse the existing loop instead of starting another.
+    if (!active) return;
+    layer?.frame(adapter.state, view, adapter.settings, performance.now());
+    ctx.requestRender();
+  });
   window.addEventListener('smart-home:snapshot',e => {
     if (active && e instanceof CustomEvent) adapter.inject(e.detail);
   });

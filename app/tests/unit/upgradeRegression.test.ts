@@ -2,8 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import { installLocalStorage, installLocation } from './helpers';
-import { planStore } from '../../src/state/planStore';
-import { buildShareUrl, validatePlan, viewParams } from '../../src/data/planSchema';
+import { planStore, setPlanProject } from '../../src/state/planStore';
+import { buildShareUrl, encodeSharePayload, decodeSharePayload, validatePlan, viewParams } from '../../src/data/planSchema';
 import { layoutCatalog } from '../../src/data/furnitureCatalog';
 import { buildWalls } from '../../src/scene/walls';
 import { findPlacement, fitsRoom, nearestWall, wallFootprints } from '../../src/scene/furnitureStaging';
@@ -23,6 +23,7 @@ const rooms = new Map(floor.rooms.map(room => [room.id, room]));
 
 test('B1 草稿与原方案关联，配额写入失败不会改变上次存档或工作副本', t => {
   const backing = installLocalStorage();
+  setPlanProject(null);
   const a = planStore.upsert({ name: 'A', items: [] });
   const b = planStore.upsert({ name: 'B', items: plan.items });
   planStore.autosave('B', plan.items.slice(1), b.id);
@@ -40,6 +41,7 @@ test('B1 草稿与原方案关联，配额写入失败不会改变上次存档�
 
 test('B1 分享预览读取草稿不改存档，检查始终使用最近的本地版本', () => {
   const backing = installLocalStorage();
+  setPlanProject(null);
   const saved = planStore.upsert({ name:'B', items:plan.items.slice(0, 12) });
   assert.equal(planStore.workingCopy(plan).autosave, null);
   planStore.autosave('B', plan.items, saved.id);
@@ -56,6 +58,7 @@ test('B1 分享预览读取草稿不改存档，检查始终使用最近的本�
 
 test('B1 旧版无 dirty 标记的草稿以本地方案为准，不能与分享内容比较', () => {
   const backing = installLocalStorage();
+  setPlanProject(null);
   const saved = planStore.upsert({ name:'B', items:plan.items.slice(1) });
   const [key, json] = [...backing.entries()][0];
   const data = JSON.parse(json);
@@ -269,4 +272,16 @@ test('B9 书房清扫中途回充沿安全段返航，最终入座', () => {
   }
   assert.ok(turned);
   assert.deepEqual(home.vacuum.point,dock);
+});
+
+test('高精度贴墙方案分享无损，穿墙版本仍被接收端拒绝', () => {
+  const sofa = { ...plan.items.find(item => item.id === 'f_sofa_1')!, x:4.14651, w:1.7989 };
+  const check = (raw: unknown) => validatePlan(raw, layoutCatalog, new Set(rooms.keys()),
+    item => fitsRoom(item, rooms.get(item.roomId)!, walls));
+  const source = check({ ...plan, items:[sofa] });
+  assert.ok(source.ok);
+  const restored = check(decodeSharePayload(encodeSharePayload(source.plan)));
+  assert.ok(restored.ok);
+  assert.deepEqual(restored.plan.items, [sofa]);
+  assert.equal(check({ ...plan, items:[{ ...sofa, x:4.147, w:1.799 }] }).ok, false);
 });

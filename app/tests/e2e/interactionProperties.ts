@@ -92,8 +92,10 @@ export async function interactionProperties(browser: Browser, url: string) {
       const save = page.getByRole('button', { name: '保存', exact: true });
       await input.fill(name);
       await save.click();
+      await page.locator('.plan-row').waitFor();
       await input.fill(name + '乙');
       await save.click();
+      await page.locator('.plan-row').nth(1).waitFor();
       assert.equal(await page.locator('.plan-row').count(), 2);
       const records = () => page.evaluate(() => JSON.parse(localStorage.getItem('home3d.planStore.v1')!).plans);
       const before = await records();

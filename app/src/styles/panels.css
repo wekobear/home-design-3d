@@ -53,7 +53,7 @@ body.drawer-open #panel-entries { display: none; }
 .drawer-pane.active { display: block; }
 
 /* ---- 桌面抽屉（右侧，精致近黑蓝面板）---- */
-@media (min-width: 701px) and (pointer: fine) {
+@media (min-width: 701px) and (pointer: fine) and (min-height:531px) {
   #side-drawer {
     position: fixed; top: 0; right: 0; bottom: 0; z-index: 20;
     width: var(--drawer-width); max-width: 92vw;
@@ -143,6 +143,21 @@ body.drawer-open #panel-entries { display: none; }
 .catalog-row .btn-warm { width: 100%; }
 
 /* ---- 方案面板：当前方案卡片 + 分享 ---- */
+button.plan-warning { position:relative; }
+button.plan-warning::after {
+  content:"!"; position:absolute; right:1px; top:1px; width:15px; line-height:15px;
+  color:#492600; background:#ffd597; border-radius:50%; font-size:12px; font-weight:700;
+}
+.plan-copies summary { min-height: 44px; line-height: 44px; cursor: pointer; }
+.plan-copies > div { margin-top: 4px; overflow-wrap: anywhere; }
+.plan-copies, .plan-recovery {
+  margin-bottom: 12px; padding: 12px; font-size: 14px; line-height: 1.5;
+  border-radius: 14px; color: #ffe0b8; background: #423538;
+}
+.plan-copies { padding-block: 5px 8px; }
+.plan-copies p { margin: 0; }
+.plan-copies .panel-row, .plan-recovery .panel-row { margin: 8px 0 0; }
+.plan-recovery [hidden] { display: none; }
 .plan-hero {
   padding: 14px; border-radius: var(--panel-radius);
   background: linear-gradient(165deg, rgba(156, 196, 255, 0.12), rgba(255, 255, 255, 0.03) 58%);
@@ -191,7 +206,7 @@ body.drawer-open #panel-entries { display: none; }
 .plan-backup .panel-row { margin: 0; }
 
 /* ---- 移动端（窄屏 / 触摸）：底部抽屉内容适配（外壳定位与背景由 shared.css 提供）---- */
-@media (max-width: 700px), (pointer: coarse) {
+@media (max-width: 700px), (pointer: coarse), (max-height:530px) and (orientation:landscape) {
   .drawer-header { min-height: 48px; padding: 2px 8px 2px 14px; }
   .drawer-tab { min-height: 44px; }
   .drawer-close { width: 44px; height: 44px; }

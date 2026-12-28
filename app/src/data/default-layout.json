@@ -5,7 +5,7 @@
   "note": "交付时的初始摆放：客厅以视听墙（客厅-主卧墙，3.2m 段）为电视墙，沙发对向；R1 西区为餐桌区；主卧双床+床头柜。所有尺寸为常用示意尺寸，非实际购买家具。",
   "items": [
     { "id": "f_tv_1", "assetId": "tv_cabinet", "roomId": "living", "x": 2.5, "z": -4.2, "rotY": 0, "w": 1.6, "d": 0.4, "h": 0.45 },
-    { "id": "f_sofa_1", "assetId": "sofa_long", "roomId": "living", "x": 4.05, "z": -1.75, "rotY": 180, "w": 1.8, "d": 0.95, "h": 0.8 },
+    { "id": "f_sofa_1", "assetId": "sofa_long", "roomId": "living", "x": 4.05, "z": -1.95, "rotY": 180, "w": 1.8, "d": 0.95, "h": 0.8 },
     { "id": "f_coffee_1", "assetId": "coffee_table", "roomId": "living", "x": 3.95, "z": -2.9, "rotY": 0, "w": 1.0, "d": 0.6, "h": 0.45 },
     { "id": "f_rug_1", "assetId": "rug_rect", "roomId": "living", "x": 3.95, "z": -2.75, "rotY": 0, "w": 1.9, "d": 1.3, "h": 0.012 },
     { "id": "f_plant_1", "assetId": "plant", "roomId": "living", "x": 4.72, "z": -1.2, "rotY": 0, "w": 0.45, "d": 0.5, "h": 1.15 },

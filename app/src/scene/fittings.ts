@@ -1,13 +1,17 @@
 import * as THREE from 'three';
+import { footprint } from './furnitureStaging';
 
 // Indicative built-ins from the layout, in metres. A separate layer keeps saved plans
 // and editable GLBs intact. Bake all the static parts into one vertex-coloured mesh.
-export function makeFittings() {
+export function makeFittings(obstacles?: THREE.Vector2[][]) {
   const positions: number[] = [], normals: number[] = [], colors: number[] = [], indices: number[] = [];
   const box = new THREE.BoxGeometry();
   const disc = new THREE.CylinderGeometry(.5, .5, 1, 24);
   const color = new THREE.Color();
   function part(x: number, z: number, bottom: number, width: number, depth: number, h: number, tint: number, shape: THREE.BufferGeometry = box) {
+    // Keep the solid bodies for the walk camera before the meshes are merged.
+    if(obstacles && bottom<1.65 && bottom+h>.38 && width>.23 && depth>.18)
+      obstacles.push(footprint({x,z,w:width,d:depth,rotY:0}));
     const { position, normal } = shape.attributes;
     const offset = positions.length / 3;
     color.setHex(tint);
@@ -47,7 +51,8 @@ export function makeFittings() {
   part(-4.42, -2.597, .75, .715, .025, 1.14, stone);
   cabinet(-2.93, -2.96, 2.22, .395, 4, .85, oak);
   cabinet(-5.21, -1.07, 2.22, .59, 4, .88, white);
-  cabinet(-3.31, -1.1, 1.51, .62, 3, .9, oak);
+  cabinet(-3.31, -.985, 1.51, .39, 3, .84, oak);
+  part(-3.31, -1.1, .84, 1.51, .62, .06, stone);
 
   // Vanity units and bathroom fittings.
   function basin(x: number, z: number, width: number, depth: number) {
@@ -58,6 +63,10 @@ export function makeFittings() {
   }
   basin(-.92, -7.63, 1.04, .51);
   basin(-1.71, -4.97, .52, .75);
+  part(-1.038, -6.438, .38, .084, .286, .596, white);
+  part(-.91, -6.438, .349, .312, .284, .17, white, disc);
+  for (let i=0;i<9;i++) part(.58,-7.015,.802+i*.092,.024,.685,.024,slate);
+  part(.534,-6.913,.862,.052,.281,.514,sage);
   part(.04, -7.54, 0, .38, .61, .44, white, disc);
   part(.04, -7.81, 0, .42, .16, .74, white);
   part(-1.81, -5.935, .006, .55, .39, .04, white);
@@ -67,8 +76,8 @@ export function makeFittings() {
   cabinet(.76, .79, 1.21, .31, 3, .91, oak);
   cabinet(2.39, -4.96, 3.18, .54, 6, .84, stone);
   cabinet(3.22, 2.06, 1.8, .32, 4, .85, oak);
-  part(4.71, .85, .71, .61, 2.64, .075, oak);
-  for (const z of [-.4, .85, 2.1]) part(4.71, z, 0, .55, .12, .71, white);
+  part(4.711, .633, .71, .648, 2.403, .075, oak);
+  for (const z of [-.46, .85, 1.766]) part(4.71, z, 0, .55, .12, .71, white);
   // Window bench and a recessed reading shelf in the second bedroom.
   const linen = 0xeee4d1, brass = 0xb69a68;
   const books = [sage, linen, 0xb58366, white, 0x687983, 0xe1cda4];
@@ -95,9 +104,12 @@ export function makeFittings() {
   for (const x of [-3.985, -3.715]) part(x, -5.965, .085, .26, .03, 1.78, white);
 
   // Wall-mounted screen, a pair of reading sconces and a small entry tray.
-  part(2.6, -4.407, .69, 1.3, .055, .744, slate);
-  part(2.6, -4.374, .715, 1.25, .016, .694, 0x637480);
-  for (const x of [1.55, 3.65]) {
+  part(3.86,-4.20,.008,.541,.397,.019,sage);
+  part(3.86,-4.299,.027,.297,.207,.327,white);
+  for (const x of [3.727,3.993]) part(x,-4.096,.028,.17,.17,.056,white,disc);
+  part(1.45, -4.407, .69, 1.3, .055, .744, slate);
+  part(1.45, -4.374, .715, 1.25, .016, .694, 0x637480);
+  for (const x of [1.114, 3.65]) {
     part(x, -7.91, 1.18, .08, .075, .13, brass);
     part(x, -7.83, 1.22, .045, .18, .04, brass);
     part(x, -7.74, 1.028, .18, .18, .2, 0xffe3ac, disc);

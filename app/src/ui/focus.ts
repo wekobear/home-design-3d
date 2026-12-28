@@ -10,7 +10,7 @@ export function focusable(root: HTMLElement) {
 export function reveal(el?: Element | null) {
   if (!(el instanceof HTMLElement)) return;
   el.focus({ preventScroll: true });
-  if (el.closest('.drawer-body, .sh-dialog-body')) {
+  if (el.closest('.drawer-body, .sh-dialog-body, .project-dialog, .sun-panel')) {
     el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
   }
 }

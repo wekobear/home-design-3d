@@ -25,7 +25,7 @@ const duration = (ms: number) => ms < 60000 ? Math.floor(ms/1000)+' 秒' : ms < 
   Math.floor(ms/3600000)+' 时 '+Math.floor(ms/60000%60)+' 分';
 const label = <E extends HTMLElement>(node: E, text: string) => { node.setAttribute('aria-label',text); return node; };
 
-export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: () => void) {
+export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: () => void, onSection: () => void) {
   const root = el('section','sh-ui sh-drawer');
   root.id = 'smart-home';
   root.setAttribute('aria-label','全屋智能与猫咪追踪');
@@ -56,8 +56,11 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
     const btn = label(button('','sh-switch',() => change(!get())),name);
     btn.setAttribute('role','switch');
     watch(() => {
-      btn.disabled = !writable() || get() === undefined;
-      btn.setAttribute('aria-checked',String(!!get()));
+      const on = get();
+      btn.disabled = !writable() || on === undefined;
+      btn.toggleAttribute('data-unknown', on === undefined);
+      btn.setAttribute('aria-label', on === undefined ? name + ' · 状态未知' : name);
+      btn.setAttribute('aria-checked',String(!!on));
     });
     return btn;
   }
@@ -96,12 +99,15 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
     const select = label(selectRoom(rooms),'照明房间');
     select.value = view.room;
     watch(() => { select.value = view.room; });
-    select.onchange = () => { view.room = select.value as Room; update(); };
+    const visit = (room: Room) => {
+      document.querySelector<HTMLButtonElement>(`#room-nav [data-room="${room}"]`)?.click();
+    };
+    select.onchange = () => { visit(select.value as Room); reveal(select); };
     const key = (): LightId => `light.${view.room}.${view.channel}`;
     const get = () => adapter.state.lights[key()];
     const power = switcher('灯光开关',() => get()?.on,on =>
       send({ type:'light', id:key(), patch: on && get()?.brightness === 0 ? { on, brightness: 70 } : { on } }));
-    const state = text(sub(),() => !get() ? '未映射' : get()!.on ? '已开启' : '已关闭');
+    const state = text(sub(),() => !get() ? '状态未知' : get()!.on ? '已开启' : '已关闭');
     const modes = choices(channels,() => view.channel,(k: Channel) => { view.channel = k; update(); },() => true);
     function slider(name: string, prop: 'brightness'|'kelvin', min: number, max: number, step: number, suffix: string) {
       const output = el('strong');
@@ -111,17 +117,22 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
       const submit = () => {
         const n = bounded(input.valueAsNumber,min,max);
         input.value = String(n);
-        send({ type:'light', id:key(), patch: { [prop]: n, on: n > 0 } });
+        // Simulated lights remember zero after dimming. A colour adjustment
+        // turns them back on at the same default as the power switch.
+        const restore = demo() && prop === 'kelvin' && get()?.brightness === 0;
+        send({ type:'light', id:key(), patch: restore ? { kelvin:n, on:true, brightness:70 } : { [prop]: n, on: n > 0 } });
       };
       const paint = () => {
         input.style.setProperty('--fill',(input.valueAsNumber-Number(input.min))*100/(Number(input.max)-Number(input.min))+'%');
         output.textContent = input.value + suffix;
+        input.setAttribute('aria-valuetext', output.textContent);
       };
       input.oninput = () => { editing = true; paint(); if (demo()) submit(); };
       input.onchange = () => { editing = false; if (!demo()) submit(); };
       input.onblur = input.onpointercancel = () => { editing = false; };
       watch(() => {
         input.disabled = !writable() || !get() || (!demo() && adapter.settings.entities[key()]?.startsWith('switch.'));
+        if (input.disabled) editing = false;
         if (editing) return;
         const n = get()?.[prop];
         // A real reading can exceed the app's control range. Show that reading
@@ -132,26 +143,30 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
         input.value = String(n ?? min);
         paint();
         output.textContent = value(n,suffix);
+        input.setAttribute('aria-valuetext', n == null ? '未知' : output.textContent);
       });
       return el('div','sh-range',undefined,[row(el('span','',name),output),input]);
     }
-    const count = text(sub(),() => Object.values(adapter.state.lights).filter(l => l?.on).length + ' 盏开启');
+    const count = text(sub(),() => {
+      const readings = Object.values(adapter.state.lights);
+      if (!readings.length) return '暂无灯光读数';
+      const lit = readings.filter(l => l?.on).length;
+      return demo() ? lit + ' 盏开启' : `已知 ${readings.length} 盏 · ${lit} 盏开启`;
+    });
     const grid = el('div','sh-grid');
     for (const room of rooms) {
       const n = el('span');
       const btn = button('','',() => {
-        select.value = view.room = room;
         view.channel = 'main';
-        document.querySelector<HTMLButtonElement>(`#room-nav [data-room="${room}"]`)?.click();
-        body.scrollTop = 0;
-        update();
+        visit(room);
         reveal(select);
       });
       btn.append(icon(room),el('span','',roomName(room)),n);
       watch(() => {
         const items = (Object.keys(channels) as Channel[]).map(c => adapter.state.lights[`light.${room}.${c}`]);
         const num = items.filter(l => l?.on).length;
-        n.textContent = num ? num + ' 盏' : items.some(Boolean) ? '关' : '—';
+        const known = items.filter(Boolean).length;
+        n.textContent = num ? num + ' 盏' : known === items.length ? '关' : known ? '0 / ' + known + ' 开' : '—';
         btn.classList.toggle('lit',!!num);
       });
       grid.append(btn);
@@ -168,7 +183,8 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
     const toggleDoor = text(button('','sh-soft',() => send({ type:'fridge', patch:{ door: !fridge().door } })),
       () => fridge().door ? '模拟关门' : '模拟门未关');
     watch(() => { toggleDoor.hidden = !demo(); door.classList.toggle('sh-danger',!!fridge().door); });
-    body.append(card(row(title('客厅空调'),switcher('空调开关',() => ac().on,on => send({ type:'climate',patch:{ on } }))),
+    body.append(card(row(title('客厅空调'),text(sub(),() => ac().on == null ? '开关未知' : ac().on ? '已开启' : '已关闭'),
+      switcher('空调开关',() => ac().on,on => send({ type:'climate',patch:{ on } }))),
       row(sub('室内温湿度'),room),
       choices(climateModes,() => ac().mode,mode => send({ type:'climate', patch:{ mode } }),() => writable() && ac().on === true),
       stepper('目标温度',() => ac().target,...limits.target,target => send({ type:'climate', patch:{ target } }))),
@@ -203,7 +219,7 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
         get().point ? '按设备上报的位置绘制轨迹' : '设备未上报户型坐标，地图不显示模拟位置。';
     });
     room.onchange = update;
-    body.append(card(row(title('扫地机器人'),text(sub(),() => get().status ? vacuumStates[get().status!] : '未映射')),
+    body.append(card(row(title('扫地机器人'),text(sub(),() => get().status ? vacuumStates[get().status!] : '状态未知')),
       el('div','sh-stats',undefined,[
         el('div','',undefined,[sub('剩余电量'),text(el('strong'),() => value(get().battery,'%'))]),
         el('div','',undefined,[sub('已清扫'),text(el('strong'),() => value(get().area,' m²',1))])]),
@@ -292,7 +308,7 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
   }
   for (const key of Object.keys(sections) as Tab[]) {
     const [name,path] = sections[key];
-    const btn = button(name,'',() => { view.tab = key; build(); });
+    const btn = button(name,'',() => { view.tab = key; build(); onSection(); });
     const svg = icon('home');
     svg.querySelector('path')!.setAttribute('d',path);
     btn.prepend(svg);
@@ -303,8 +319,15 @@ export function smartHomeDrawer(adapter: SmartHomeAdapter, view: View, onClose: 
     const id = (e.target as Element).closest<HTMLElement>('[data-room]')?.dataset.room as Room;
     if (rooms.includes(id)) {
       view.room = id;
-      if (!root.hidden && view.tab === 'lights') update();
+      if (!root.hidden && view.tab === 'lights') {
+        update();
+        body.scrollTop = 0;
+      }
     }
   });
-  return { root, update, open: build };
+  return { root, update, open() {
+    const selected = document.querySelector<HTMLElement>('#room-nav .active')?.dataset.room as Room;
+    if (rooms.includes(selected)) view.room = selected;
+    build();
+  } };
 }

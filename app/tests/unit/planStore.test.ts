@@ -1,6 +1,6 @@
 // planStore 属性测试：命名方案持久化。
 // 覆盖的历史 bug 面：
-//  - localStorage 损坏/被禁用导致白屏（必须静默重置，不抛）
+//  - localStorage 损坏/被禁用导致白屏（保留原文，读取不抛）
 //  - 业主本地数据兼容：公开版使用新前缀 'home3d.'，绝不读写旧 'legacyhome.' 键
 //  - 重名方案：允许并存（同名不同 id），覆盖策略由 UI confirm 决定
 //  - 删除当前方案后 currentPlanId 必须清理（否则下次启动指向幽灵）
@@ -12,19 +12,19 @@ import { installLocalStorage } from './helpers';
 
 const backing = installLocalStorage();
 // planStore 在模块加载时绑定 LS_KEY（含 @profile 前缀），必须在 shim 之后动态导入
-const { planStore } = await import('../../src/state/planStore.ts');
+const { planStore, setPlanProject } = await import('../../src/state/planStore.ts');
 import type { FurnitureItem } from '../../src/types/furniture';
 
 const mkItems = (k: number): FurnitureItem[] =>
   Array.from({ length: k }, (_, i) => ({ id: `f${i}`, assetId: 'sofa', roomId: 'living', x: i, z: 0, rotY: 0, w: 1, d: 1, h: 1 }));
 
 beforeEach(() => {
-  backing.clear();
+  backing.clear(); setPlanProject(null);
 });
 
 test('重复另存分享方案生成不同且不超过40字符的名字，保留之前的方案', () => {
   fc.assert(fc.property(fc.integer({ min: 1, max: 40 }), fc.integer({ min: 2, max: 15 }), (length, count) => {
-    backing.clear();
+    backing.clear(); setPlanProject(null);
     const base = '家'.repeat(length);
     const names = new Set<string>();
     for (let i = 0; i < count; i++) {
@@ -42,7 +42,7 @@ test('upsert 新建/更新/重名并存语义', () => {
     fc.property(
       fc.array(fc.record({ name: fc.string({ minLength: 1, maxLength: 12 }), k: fc.integer({ min: 0, max: 5 }) }), { maxLength: 15 }),
       ops => {
-        backing.clear();
+        backing.clear(); setPlanProject(null);
         const byName = new Map<string, number>(); // 名字 → 期望件数（最后一次 upsert）
         for (const op of ops) {
           const existing = planStore.findByName(op.name);
@@ -95,16 +95,16 @@ test('autosave 往返与清除', () => {
   assert.equal(planStore.getAutosave(), null);
 });
 
-test('损坏的持久化数据静默重置（不白屏）', () => {
+test('损坏的持久化数据保留原文、只读降级（不白屏）', () => {
   // 写入坏 JSON / 非法结构后，任何读操作都得到空态
   for (const bad of ['{broken json', 'null', '"str"', '{"version":99,"plans":[]}', '{"plans":"x"}']) {
-    backing.clear();
+    backing.clear(); setPlanProject(null);
     backing.set('home3d.planStore.v1', bad);
     assert.deepEqual(planStore.list(), [], `坏数据 "${bad}" 未被重置`);
     assert.equal(planStore.getAutosave(), null);
   }
   // 部分损坏（plans 数组中混入垃圾条目）：合法条目保留，垃圾跳过
-  backing.clear();
+  backing.clear(); setPlanProject(null);
   backing.set('home3d.planStore.v1', JSON.stringify({
     version: 1,
     currentPlanId: 'pl_ok',
@@ -146,4 +146,83 @@ test('持久化跨实例往返（刷新语义）', () => {
   assert.equal(again[0].id, saved.id);
   assert.equal(again[0].items.length, 4);
   assert.equal(planStore.getAutosave()?.items.length, 2);
+});
+
+const storageKey = 'home3d.planStore.v1';
+test('外页更新、改名、删除、清库或另存草稿后所有旧页写入均被拒绝，重读列表不会解锁', () => {
+  for (const action of ['更新', '改名', '删除', '清库', '草稿']) {
+    backing.clear();
+    setPlanProject(null);
+    const { id } = planStore.upsert({ name:'A', items:mkItems(1) });
+    const first = backing.get(storageKey)!;
+    const data = JSON.parse(first);
+    if (action === '更新') data.plans[0].items = mkItems(2);
+    if (action === '改名') data.plans[0].name = 'B';
+    if (action === '删除') { data.plans = []; data.currentPlanId = null; }
+    if (action === '草稿') data.autosave = { name:'B', items:mkItems(3), dirty:true };
+    if (action === '清库') backing.delete(storageKey);
+    else backing.set(storageKey, JSON.stringify(data));
+    const changed = backing.get(storageKey);
+    assert.notEqual(changed, first);
+    planStore.list();
+    planStore.getAutosave();
+    for (const write of [
+      () => planStore.upsert({id, name:'A', items:mkItems(1)}),
+      () => planStore.upsert({name:'C', items:[]}),
+      () => planStore.autosave('A', [], id),
+      () => planStore.setCurrent(id),
+      () => planStore.remove(id),
+      () => planStore.clearAutosave()
+    ]) {
+      assert.throws(write, /其他页面/);
+      assert.equal(backing.get(storageKey), changed);
+    }
+    setPlanProject(null);
+    assert.ok(planStore.upsert({name:'重载', items:[]}));
+  }
+});
+
+test('损坏、部分损坏、未知版本或无效草稿均保留原文，不能保存或回写迁移标记', () => {
+  for (const raw of ['', '{broken', '{"version":2,"plans":[]}', '{"version":1,"plans":[42]}',
+    '{"version":1,"plans":[{"id":"A","name":"A","items":[],"updatedAt":42}]}',
+    '{"version":1,"plans":[],"autosave":{"name":"A","items":[null]}}']) {
+    setPlanProject(null, plan => plan.items.every(Boolean));
+    backing.set(storageKey, raw);
+    planStore.workingCopy({name:'default', items:[]});
+    assert.equal(planStore.original, raw);
+    assert.equal(planStore.paused, true);
+    assert.throws(() => planStore.autosave('新', []), /暂停保存/);
+    assert.throws(() => planStore.upsert({name:'新', items:[]}), /暂停保存/);
+    assert.equal(backing.get(storageKey), raw);
+  }
+});
+
+test('迁移写满或存储不可读不写空库，恢复后再迁移，源键不变', t => {
+  const legacy = JSON.stringify({version:1,plans:[{id:'old',name:'旧方案',items:mkItems(1)}]});
+  backing.set('legacyhome.planStore.v1', legacy);
+  const reads = t.mock.method(localStorage, 'getItem', () => { throw new Error(); });
+  assert.throws(() => planStore.autosave('A', []), /无法读取/);
+  reads.mock.restore();
+  assert.equal(backing.get(storageKey), undefined);
+  setPlanProject(null);
+  const writes = t.mock.method(localStorage, 'setItem', () => { throw new DOMException('', 'QuotaExceededError'); });
+  assert.equal(planStore.list().length, 1);
+  assert.throws(() => planStore.remove('old'), /存储/);
+  assert.equal(planStore.paused, false);
+  assert.equal(backing.get(storageKey), undefined);
+  writes.mock.restore();
+  assert.equal(planStore.list().length, 1);
+  assert.equal(JSON.parse(backing.get(storageKey)!).legacyMigrated, true);
+  assert.equal(backing.get('legacyhome.planStore.v1'), legacy);
+});
+
+test('旧库中校验失败的方案仍可查看和备份，重复读取不落盘', () => {
+  const raw = JSON.stringify({version:1, plans:[{id:'bad', name:'坏方案', items:[null]}]});
+  backing.set('legacyhome.planStore.v1', raw);
+  setPlanProject(null, plan => plan.items.every(Boolean));
+  planStore.workingCopy({ name:'A', items:[] });
+  assert.equal(planStore.list()[0].name, '坏方案');
+  assert.equal(planStore.original, raw);
+  assert.equal(backing.has(storageKey), false);
+  assert.throws(() => planStore.autosave('A', []), /暂停保存/);
 });

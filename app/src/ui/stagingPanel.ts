@@ -157,12 +157,12 @@ export function createStagingPanel(options: DesignOptions & {
   root.append(locked, tools);
 
   let lastId: string | null = null;
-  function refresh(gap = clearance(Infinity)) {
-    const item = store.selected;
+  function refresh(gap = clearance(Infinity), items = store.items) {
+    const item = items.find(i=>i.id===store.selectedId) ?? null;
     cabinet.root.hidden = !item || baseAsset(item.assetId) !== 'custom_cabinet';
     cabinet.refresh(item);
     templates.refresh();
-    design.refresh();
+    design.refresh(items);
     const lostInspector = !item && inspector.contains(document.activeElement);
     const lostHistory = (!store.canUndo && document.activeElement === undo) || (!store.canRedo && document.activeElement === redo);
     undo.disabled = !store.canUndo;

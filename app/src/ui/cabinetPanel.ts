@@ -10,6 +10,7 @@ import {
 } from '../data/cabinetConfig';
 import { cm } from '../scene/furnitureStaging';
 import { button, el } from './dom';
+import { reveal } from './focus';
 
 export function createCabinetPanel(change: (patch: Partial<FurnitureItem>) => void, onPreview:(open:boolean)=>void): {
   root: HTMLElement;
@@ -74,6 +75,9 @@ export function createCabinetPanel(change: (patch: Partial<FurnitureItem>) => vo
     root.style.setProperty('--cab-ratio', String(Math.min(3, Math.max(.4, item.w / item.h))));
     const key = [item.id, item.w, item.h, spec, finish].join('|');
     if (key === rendered) return;
+    const focused = document.activeElement;
+    const colIndex = Array.from(elevation.children).findIndex(child => child === focused);
+    const toolIndex = Array.from(toolbar.children).findIndex(child => child === focused);
     rendered = key;
     meta.textContent = `${cm(item.w)} × ${cm(item.h)} cm · ${columns.length} 列`;
     elevation.classList.toggle('is-open', preview);
@@ -83,6 +87,11 @@ export function createCabinetPanel(change: (patch: Partial<FurnitureItem>) => vo
     add.disabled = columns.length >= CABINET_MAX_COLUMNS;
     del.disabled = columns.length <= CABINET_MIN_COLUMNS;
     toolbar.replaceChildren(add, del, button('重置分列', 'btn-glass', () => commit(undefined)), previewBtn);
+    if (colIndex >= 0) reveal(elevation.children[Math.min(colIndex, columns.length - 1)]);
+    if (toolIndex >= 0) {
+      const tool = toolbar.children[toolIndex];
+      reveal(tool.matches(':disabled') ? toolbar.querySelector('button:enabled') : tool);
+    }
   }
   let rendered = '';
 

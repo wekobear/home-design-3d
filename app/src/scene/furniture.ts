@@ -169,7 +169,9 @@ export class FurnitureLayer {
       .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
       .then(buf => {
         if (this.disposed) throw new Error('家具图层已释放');
-        return this.buildPrototype(assetId, buf);
+        const model = this.buildPrototype(assetId, buf);
+        this.failedAssets.delete(assetId);
+        return model;
       });
     this.loading.set(assetId, task);
     try { return await task; }

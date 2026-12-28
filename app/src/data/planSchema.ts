@@ -94,8 +94,7 @@ export function validatePlan(input: unknown, catalog: AssetCatalog, roomIds: Rea
 
 // ---- 分享链接紧凑编解码：{v:1, n, i:[[id,assetId,roomId,x,z,rotY,w,d,h, custom?],...]} ----
 // 第 10 位是定制柜分列规格（可选）：旧链接没有该位照常打开，旧版本读取新链接会忽略它。
-const r3 = (n: number) => Math.round(n * 1000) / 1000;
-const r1 = (n: number) => Math.round(n * 10) / 10;
+// Keep geometry lossless. Rounding a centre and its extent separately can push a flush edge through a wall.
 
 function bytesToBase64Url(bytes: Uint8Array): string {
   let bin = '';
@@ -117,7 +116,7 @@ export function encodeSharePayload(plan: LayoutPlan): string {
     v: 1,
     n: plan.name,
     i: plan.items.map(it => {
-      const row: unknown[] = [it.id, it.assetId, it.roomId, r3(it.x), r3(it.z), r1(it.rotY), r3(it.w), r3(it.d), r3(it.h)];
+      const row: unknown[] = [it.id, it.assetId, it.roomId, it.x, it.z, it.rotY, it.w, it.d, it.h];
       if (it.custom) row.push(it.custom);
       return row;
     })
